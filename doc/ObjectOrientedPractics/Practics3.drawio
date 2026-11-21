@@ -1,0 +1,301 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="srs73OAc8O5s_NjMFez5">
+    <mxGraphModel dx="3804" dy="2794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cls-idgen" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&amp;lt;&amp;lt;Static&amp;gt;&amp;gt;&lt;/div&gt;IdGenerator" vertex="1">
+          <mxGeometry height="104" width="230" x="600" y="-130" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-idgen-f" parent="cls-idgen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- &lt;u&gt;_idCounter: int&lt;/u&gt;" vertex="1">
+          <mxGeometry height="26" width="230" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-idgen-l" parent="cls-idgen" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-idgen-m" parent="cls-idgen" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ &lt;u&gt;GetNextId(): int&lt;/u&gt;" vertex="1">
+          <mxGeometry height="30" width="230" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-val" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="ValueValidator" vertex="1">
+          <mxGeometry height="120" width="380" x="1780" y="-138" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-val-l" parent="cls-val" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="380" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-val-m" parent="cls-val" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ &lt;u&gt;AssertStringOnLength(value: string, maxLength: int, propertyName: string): void&lt;/u&gt;&lt;div&gt;+ &lt;u&gt;AssertOnRange(value: double, min: double, max: double, propertyName: string): void&lt;/u&gt;&lt;/div&gt;&lt;div&gt;+ &lt;u&gt;AssertValueNotNull(value: object, propertyName: string): void&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="86" width="380" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cfact" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&amp;lt;&amp;lt;Static&amp;gt;&amp;gt;&lt;/div&gt;CustomerFactory" vertex="1">
+          <mxGeometry height="158" width="350" x="-110" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cfact-f" parent="cls-cfact" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- &lt;u&gt;_random: Random {readonly}&lt;/u&gt;&lt;div&gt;- &lt;u&gt;_fullnames: string[] {readonly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;- &lt;u&gt;_addresses: Address[] {readonly}&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="54" width="350" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cfact-l" parent="cls-cfact" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="350" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cfact-m" parent="cls-cfact" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ &lt;u&gt;GenerateCustomer(): Customer&lt;/u&gt;&lt;div&gt;+ &lt;u&gt;GenerateOrder(customer: Customer, availableItems: List&amp;lt;Item&amp;gt;): Order&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="56" width="350" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-customer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Customer" vertex="1">
+          <mxGeometry height="250" width="300" x="160" y="-430" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-customer-f" parent="cls-customer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _id: int {readonly}&lt;div&gt;- _fullName: string&lt;/div&gt;&lt;div&gt;- _address: Address&lt;/div&gt;&lt;div&gt;- _cart: Cart&lt;/div&gt;&lt;div&gt;- _orders: List&amp;lt;Order&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="300" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-customer-l" parent="cls-customer" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-customer-m" parent="cls-customer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Id: int {get, private init}&lt;div&gt;+ FullName: string {get, set}&lt;/div&gt;&lt;div&gt;+ Address: Address {get, set}&lt;/div&gt;&lt;div&gt;+ Cart: Cart {get, set}&lt;/div&gt;&lt;div&gt;+ Orders: List&amp;lt;Order&amp;gt; {get, set}&lt;/div&gt;&lt;div&gt;+ Customer()&lt;/div&gt;&lt;div&gt;+ Customer(fullName: string, address: Address)&lt;/div&gt;&lt;div&gt;+ ToString(): string&lt;/div&gt;" vertex="1">
+          <mxGeometry height="132" width="300" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-item" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Item" vertex="1">
+          <mxGeometry height="250" width="330" x="870" y="-600" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-item-f" parent="cls-item" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _id: int {readonly}&lt;div&gt;- _name: string&lt;/div&gt;&lt;div&gt;- _info: string&lt;/div&gt;&lt;div&gt;- _cost: double&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="330" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-item-l" parent="cls-item" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="330" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-item-m" parent="cls-item" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Id: int {get}&lt;div&gt;+ Name: string {get, set}&lt;/div&gt;&lt;div&gt;+ Info: string {get, set}&lt;/div&gt;&lt;div&gt;+ Cost: double {get, set}&lt;/div&gt;&lt;div&gt;+ Category: Category {get, set}&lt;/div&gt;&lt;div&gt;+ Item()&lt;/div&gt;&lt;div&gt;+ Item(name: string, info: string, cost: double, category: Category)&lt;/div&gt;&lt;div&gt;+ ToString(): string&lt;/div&gt;" vertex="1">
+          <mxGeometry height="148" width="330" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ifact" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&amp;lt;&amp;lt;Static&amp;gt;&amp;gt;&lt;/div&gt;ItemFactory" vertex="1">
+          <mxGeometry height="134" width="230" x="1440" y="-270" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ifact-f" parent="cls-ifact" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- &lt;u&gt;_random: Random {readonly}&lt;/u&gt;&lt;div&gt;- &lt;u&gt;_names: string[] {readonly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;- &lt;u&gt;_infos: string[] {readonly}&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="54" width="230" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ifact-l" parent="cls-ifact" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ifact-m" parent="cls-ifact" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ &lt;u&gt;GenerateItem(): Item&lt;/u&gt;" vertex="1">
+          <mxGeometry height="32" width="230" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cart" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Cart" vertex="1">
+          <mxGeometry height="116" width="220" x="1110" y="-136" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cart-f" parent="cls-cart" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _items: List&amp;lt;Item&amp;gt;" vertex="1">
+          <mxGeometry height="28" width="220" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cart-l" parent="cls-cart" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cart-m" parent="cls-cart" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Items: List&amp;lt;Item&amp;gt; {get, set}&lt;div&gt;+ Amount: double {get}&lt;/div&gt;&lt;div&gt;+ Cart()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="54" width="220" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-addr" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Address" vertex="1">
+          <mxGeometry height="280" width="350" x="135" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-addr-f" parent="cls-addr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _index: int&lt;div&gt;- _country: string&lt;/div&gt;&lt;div&gt;- _city: string&lt;/div&gt;&lt;div&gt;- _street: string&lt;/div&gt;&lt;div&gt;- _building: string&lt;/div&gt;&lt;div&gt;- _apartment: string&lt;/div&gt;" vertex="1">
+          <mxGeometry height="98" width="350" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-addr-l" parent="cls-addr" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="350" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-addr-m" parent="cls-addr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Index: int {get, set}&lt;div&gt;+ Country: string {get, set}&lt;/div&gt;&lt;div&gt;+ City: string {get, set}&lt;/div&gt;&lt;div&gt;+ Street: string {get, set}&lt;/div&gt;&lt;div&gt;+ Building: string {get, set}&lt;/div&gt;&lt;div&gt;+ Apartment: string {get, set}&lt;/div&gt;&lt;div&gt;+ Address()&lt;/div&gt;&lt;div&gt;+ Address(index: int, country: string, city: string, street: string, building: string, apartment: string)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="148" width="350" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-store" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Store" vertex="1">
+          <mxGeometry height="126" width="250" x="870" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-store-f" parent="cls-store" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _items: List&amp;lt;Item&amp;gt;&lt;div&gt;- _customers: List&amp;lt;Customer&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="250" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-store-l" parent="cls-store" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="250" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-store-m" parent="cls-store" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Items: List&amp;lt;Item&amp;gt; {get, set}&lt;div&gt;+ Customers: List&amp;lt;Customer&amp;gt; {get, set}&lt;/div&gt;&lt;div&gt;+ Store()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="54" width="250" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-order" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="Order" vertex="1">
+          <mxGeometry height="270" width="360" x="1230" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-order-f" parent="cls-order" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- _id: int {readonly}&lt;div&gt;- _address: Address&lt;/div&gt;&lt;div&gt;- _items: List&amp;lt;Item&amp;gt;&lt;/div&gt;&lt;div&gt;- _status: OrderStatus&lt;/div&gt;&lt;div&gt;- _statusHistory: Dictionary&amp;lt;DateTime, OrderStatus&amp;gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="84" width="360" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-order-l" parent="cls-order" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-order-m" parent="cls-order" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ Id: int {get, private init}&lt;div&gt;+ Date: DateTime {get}&lt;/div&gt;&lt;div&gt;+ StatusHistory: Dictionary&amp;lt;DateTime, OrderStatus&amp;gt; {get, set}&lt;/div&gt;&lt;div&gt;+ Address: Address {get, set}&lt;/div&gt;&lt;div&gt;+ Items: List&amp;lt;Item&amp;gt; {get, set}&lt;/div&gt;&lt;div&gt;+ Amount: double {get}&lt;/div&gt;&lt;div&gt;+ Status: OrderStatus {get, set}&lt;/div&gt;&lt;div&gt;+ Order()&lt;/div&gt;&lt;div&gt;+ Order(address: Address, items: List&amp;lt;Item&amp;gt;)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="152" width="360" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ser" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=26;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="ProjectSerializer" vertex="1">
+          <mxGeometry height="116" width="280" x="855" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ser-f" parent="cls-ser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="- &lt;u&gt;_appDataPath: string {readonly}&lt;/u&gt;&lt;div&gt;- &lt;u&gt;_options: JsonSerializerOptions&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="38" width="280" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ser-l" parent="cls-ser" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=inherit;labelPerimeter=1;" value="" vertex="1">
+          <mxGeometry height="8" width="280" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-ser-m" parent="cls-ser" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="+ &lt;u&gt;SaveStore(store: Store): void&lt;/u&gt;&lt;div&gt;+ &lt;u&gt;LoadStore(): Store&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="44" width="280" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cat" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/div&gt;Category" vertex="1">
+          <mxGeometry height="155" width="190" x="440" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cat-v" parent="cls-cat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="Electronics,&lt;div&gt;Appliances,&lt;/div&gt;&lt;div&gt;Clothing,&lt;/div&gt;&lt;div&gt;Groceries,&lt;/div&gt;&lt;div&gt;HomeGoods,&lt;/div&gt;&lt;div&gt;Sports,&lt;/div&gt;&lt;div&gt;Other&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="190" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-stat" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;" value="&lt;div&gt;&amp;lt;&amp;lt;enumeration&amp;gt;&amp;gt;&lt;/div&gt;OrderStatus" vertex="1">
+          <mxGeometry height="155" width="190" x="1670" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-stat-v" parent="cls-stat" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;" value="New,&lt;div&gt;Processing,&lt;/div&gt;&lt;div&gt;Assembly,&lt;/div&gt;&lt;div&gt;Sent,&lt;/div&gt;&lt;div&gt;Delivered,&lt;/div&gt;&lt;div&gt;Returned,&lt;/div&gt;&lt;div&gt;Abandoned&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="190" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-store-item" edge="1" parent="1" source="cls-store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;" target="cls-item">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="995" y="-200" />
+              <mxPoint x="995" y="-200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-store-cust" edge="1" parent="1" source="cls-store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;" target="cls-customer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cart-item" edge="1" parent="1" source="cls-cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;" target="cls-item">
+          <mxGeometry relative="1" x="0.0494" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="-240" />
+              <mxPoint x="1080" y="-240" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-order-item" edge="1" parent="1" source="cls-order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;" target="cls-item">
+          <mxGeometry relative="1" x="-0.0471" as="geometry">
+            <Array as="points">
+              <mxPoint x="1320" y="230" />
+              <mxPoint x="1035" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-order-addr" edge="1" parent="1" source="cls-order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=0;startSize=12;endArrow=open;endFill=0;" target="cls-addr">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="780" y="480" />
+              <mxPoint x="780" y="590" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cust-addr" edge="1" parent="1" source="cls-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;" target="cls-addr">
+          <mxGeometry relative="1" x="0.0735" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="300" />
+              <mxPoint x="360" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cust-cart" edge="1" parent="1" source="cls-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;" target="cls-cart">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1220" y="-270" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cust-order" edge="1" parent="1" source="cls-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=diamondThin;startFill=1;startSize=12;endArrow=open;endFill=0;" target="cls-order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-item-cat" edge="1" parent="1" source="cls-item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="cls-cat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-order-stat" edge="1" parent="1" source="cls-order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=open;endFill=0;" target="cls-stat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ifact-item" edge="1" parent="1" source="cls-ifact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-item" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-ifact-cat" edge="1" parent="1" source="cls-ifact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-cat" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cfact-cust" edge="1" parent="1" source="cls-cfact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-customer" value="Use">
+          <mxGeometry relative="1" x="0.1325" as="geometry">
+            <Array as="points">
+              <mxPoint x="65" y="-85" />
+              <mxPoint x="260" y="-85" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cfact-addr" edge="1" parent="1" source="cls-cfact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-addr" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cfact-order" edge="1" parent="1" source="cls-cfact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-order" value="Use">
+          <mxGeometry relative="1" x="0.0377" as="geometry">
+            <Array as="points">
+              <mxPoint x="1360" y="89" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cfact-item" edge="1" parent="1" source="cls-cfact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-item" value="Use">
+          <mxGeometry relative="1" x="0.0697" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="30" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cfact-stat" edge="1" parent="1" source="cls-cfact" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-stat" value="Use">
+          <mxGeometry relative="1" x="0.018" as="geometry">
+            <Array as="points">
+              <mxPoint x="955" y="60" />
+              <mxPoint x="955" y="217.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-ser-store" edge="1" parent="1" source="cls-ser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-store" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cust-idgen" edge="1" parent="1" source="cls-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-idgen" value="Use">
+          <mxGeometry relative="1" x="-0.0233" y="25" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-item-idgen" edge="1" parent="1" source="cls-item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-idgen" value="Use">
+          <mxGeometry relative="1" x="-0.0526" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="-450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-order-idgen" edge="1" parent="1" source="cls-order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-idgen" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-cust-val" edge="1" parent="1" source="cls-customer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-val" value="Use">
+          <mxGeometry relative="1" x="0.0365" as="geometry">
+            <Array as="points">
+              <mxPoint x="1910" y="-330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-item-val" edge="1" parent="1" source="cls-item" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-val" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-addr-val" edge="1" parent="1" source="cls-addr" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-val" value="Use">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1970" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-cart-val" edge="1" parent="1" source="cls-cart" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-val" value="Use">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-order-val" edge="1" parent="1" source="cls-order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-val" value="Use">
+          <mxGeometry relative="1" x="0.0719" as="geometry">
+            <Array as="points">
+              <mxPoint x="1910" y="520" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="edge-store-val" edge="1" parent="1" source="cls-store" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=open;endFill=0;" target="cls-val" value="Use">
+          <mxGeometry relative="1" x="-0.0475" as="geometry">
+            <Array as="points">
+              <mxPoint x="2030" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
