@@ -1,4 +1,4 @@
-﻿using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model;
@@ -12,6 +12,21 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     private string _name = string.Empty;
     private string _info = string.Empty;
     private double _cost;
+
+    /// <summary>
+    /// Возникает при изменении названия товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? NameChanged;
+
+    /// <summary>
+    /// Возникает при изменении описания товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? InfoChanged;
+
+    /// <summary>
+    /// Возникает при изменении стоимости товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? CostChanged;
 
     /// <summary>
     /// Возвращает Id товара.
@@ -31,7 +46,11 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
         set
         {
             ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
-            _name = value;
+            if (_name != value)
+            {
+                _name = value;
+                NameChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -48,7 +67,11 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
         set
         {
             ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
-            _info = value;
+            if (_info != value)
+            {
+                _info = value;
+                InfoChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -65,7 +88,11 @@ public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
         set
         {
             ValueValidator.AssertOnRange(value, 0, 100000, nameof(Cost));
-            _cost = value;
+            if (_cost != value)
+            {
+                _cost = value;
+                CostChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 

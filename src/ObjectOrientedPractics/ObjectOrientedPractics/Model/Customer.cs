@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text.Json.Serialization;
 using ObjectOrientedPractics.Model.Discounts;
 using ObjectOrientedPractics.Model.Orders;
@@ -14,7 +15,7 @@ public class Customer : ICloneable, IEquatable<Customer>
     private string _fullName;
     private Address _address;
     private Cart _cart;
-    private List<Order> _orders;
+    private ObservableCollection<Order> _orders;
     private List<IDiscount> _discounts;
     private bool _isPriority;
     private DateTime _birthday = new DateTime(2000, 1, 1);
@@ -67,7 +68,7 @@ public class Customer : ICloneable, IEquatable<Customer>
     /// <summary>
     /// Возвращает и задает список заказов покупателя.
     /// </summary>
-    public List<Order> Orders
+    public ObservableCollection<Order> Orders
     {
         get { return _orders; }
         set { _orders = value; }
@@ -128,7 +129,7 @@ public class Customer : ICloneable, IEquatable<Customer>
         _fullName = "Покупатель";
         _address = new Address();
         _cart = new Cart();
-        _orders = new List<Order>();
+        _orders = new ObservableCollection<Order>();
         _discounts = new List<IDiscount> { new PointsDiscount(), new BirthdayDiscount(_birthday) };
     }
 
@@ -143,7 +144,7 @@ public class Customer : ICloneable, IEquatable<Customer>
         FullName = fullName;
         Address = address;
         _cart = new Cart();
-        _orders = new List<Order>();
+        _orders = new ObservableCollection<Order>();
         _discounts = new List<IDiscount> { new PointsDiscount(), new BirthdayDiscount(_birthday) };
     }
 
@@ -169,7 +170,7 @@ public class Customer : ICloneable, IEquatable<Customer>
             _birthday = _birthday
         };
 
-        var clonedOrders = new List<Order>(Orders.Count);
+        var clonedOrders = new ObservableCollection<Order>();
         foreach (var order in Orders)
         {
             clonedOrders.Add((Order)order.Clone());

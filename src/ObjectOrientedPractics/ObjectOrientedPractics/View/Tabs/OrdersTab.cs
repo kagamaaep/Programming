@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Orders;
 using ObjectOrientedPractics.Services;
@@ -12,7 +13,7 @@ public partial class OrdersTab : UserControl
 {
     private record OrderRowEntry(Order Order, Customer Customer);
 
-    private List<Customer> _customers = new List<Customer>();
+    private ObservableCollection<Customer> _customers = new ObservableCollection<Customer>();
     private List<OrderRowEntry> _allEntries = new List<OrderRowEntry>();
     private List<OrderRowEntry> _displayedEntries = new List<OrderRowEntry>();
 
@@ -24,7 +25,7 @@ public partial class OrdersTab : UserControl
     /// Возвращает и задает список покупателей магазина.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public List<Customer> Customers
+    public ObservableCollection<Customer> Customers
     {
         get { return _customers; }
         set

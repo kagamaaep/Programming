@@ -1,4 +1,4 @@
-﻿using ObjectOrientedPractics.Services;
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model;
 
@@ -15,6 +15,11 @@ public class Address : ICloneable, IEquatable<Address>
     private string _apartment = String.Empty;
 
     /// <summary>
+    /// Возникает при изменении любого из полей адреса.
+    /// </summary>
+    public event EventHandler<EventArgs>? AddressChanged;
+
+    /// <summary>
     /// Возвращает и задаёт почтовый индекс.
     /// </summary>
     /// <exception cref="ArgumentException">Выбрасывается, если значение вне диапазона от 100000 до 999999.</exception>
@@ -27,7 +32,11 @@ public class Address : ICloneable, IEquatable<Address>
         set
         {
             ValueValidator.AssertOnRange(value, 100000, 999999, nameof(Index));
-            _index = value;
+            if (_index != value)
+            {
+                _index = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -44,7 +53,11 @@ public class Address : ICloneable, IEquatable<Address>
         set
         {
             ValueValidator.AssertStringOnLength(value, 50, nameof(Country));
-            _country = value;
+            if (_country != value)
+            {
+                _country = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -61,7 +74,11 @@ public class Address : ICloneable, IEquatable<Address>
         set
         {
             ValueValidator.AssertStringOnLength(value, 50, nameof(City));
-            _city = value;
+            if (_city != value)
+            {
+                _city = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -78,7 +95,11 @@ public class Address : ICloneable, IEquatable<Address>
         set
         {
             ValueValidator.AssertStringOnLength(value, 100, nameof(Street));
-            _street = value;
+            if (_street != value)
+            {
+                _street = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -95,7 +116,11 @@ public class Address : ICloneable, IEquatable<Address>
         set
         {
             ValueValidator.AssertStringOnLength(value, 10, nameof(Building));
-            _building = value;
+            if (_building != value)
+            {
+                _building = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 
@@ -112,7 +137,11 @@ public class Address : ICloneable, IEquatable<Address>
         set
         {
             ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
-            _apartment = value;
+            if (_apartment != value)
+            {
+                _apartment = value;
+                AddressChanged?.Invoke(this, EventArgs.Empty);
+            }
         }
     }
 

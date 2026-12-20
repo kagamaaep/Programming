@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Orders;
@@ -9,14 +10,14 @@ namespace ObjectOrientedPractics.View.Tabs;
 /// </summary>
 public partial class CartsTab : UserControl
 {
-    private List<Item> _items;
-    private List<Customer> _customers;
+    private ObservableCollection<Item> _items;
+    private ObservableCollection<Customer> _customers;
 
     /// <summary>
     /// Возвращает и задает список товаров магазина.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public List<Item> Items
+    public ObservableCollection<Item> Items
     {
         get
         {
@@ -33,7 +34,7 @@ public partial class CartsTab : UserControl
     /// Возвращает и задает список покупателей магазина.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public List<Customer> Customers
+    public ObservableCollection<Customer> Customers
     {
         get
         {
@@ -161,7 +162,7 @@ public partial class CartsTab : UserControl
         }
 
         double discountAmount = 0.0;
-        var items = CurrentCustomer.Cart.Items;
+        var items = CurrentCustomer.Cart.Items.ToList();
 
         if (CurrentCustomer.Discounts != null)
         {
@@ -247,7 +248,8 @@ public partial class CartsTab : UserControl
             return;
         }
 
-        var orderItems = new List<Item>(CurrentCustomer.Cart.Items);
+        var orderItems = new ObservableCollection<Item>(CurrentCustomer.Cart.Items);
+        var orderItemsList = orderItems.ToList();
         double discountAmount = 0.0;
 
         if (CurrentCustomer.Discounts != null)
@@ -258,14 +260,14 @@ public partial class CartsTab : UserControl
                 if (DiscountsCheckedListBox.GetItemChecked(i))
                 {
                     IDiscount discount = CurrentCustomer.Discounts[i];
-                    discountAmount += discount.Apply(orderItems);
+                    discountAmount += discount.Apply(orderItemsList);
                 }
             }
 
             // Обновляем все скидки независимо от того, были ли они отмечены.
             foreach (IDiscount discount in CurrentCustomer.Discounts)
             {
-                discount.Update(orderItems);
+                discount.Update(orderItemsList);
             }
         }
 

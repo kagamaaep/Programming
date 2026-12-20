@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using ObjectOrientedPractics.Model.Orders;
 using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Model;
@@ -43,10 +44,10 @@ public static class CustomerFactory
     /// <param name="customer">Покупатель, для которого создается заказ.</param>
     /// <param name="availableItems">Список доступных товаров магазина.</param>
     /// <returns>Сгенерированный экземпляр <see cref="Order"/>.</returns>
-    public static Order GenerateOrder(Customer customer, List<Item> availableItems)
+    public static Order GenerateOrder(Customer customer, ObservableCollection<Item> availableItems)
     {
         var random = new Random();
-        var orderItems = new List<Item>();
+        var orderItems = new ObservableCollection<Item>();
 
         if (availableItems != null && availableItems.Count > 0)
         {

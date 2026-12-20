@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
 using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
@@ -13,7 +14,7 @@ public class Order : IEquatable<Order>, ICloneable
 {
     private readonly int _id;
     private Address _address;
-    private List<Item> _items;
+    private ObservableCollection<Item> _items;
     private OrderStatus _status;
     private Dictionary<DateTime, OrderStatus> _statusHistory;
 
@@ -73,7 +74,7 @@ public class Order : IEquatable<Order>, ICloneable
     /// <summary>
     /// Возвращает и задает список товаров в заказе.
     /// </summary>
-    public List<Item> Items
+    public ObservableCollection<Item> Items
     {
         get { return _items; }
         set
@@ -152,7 +153,7 @@ public class Order : IEquatable<Order>, ICloneable
     {
         _id = IdGenerator.GetNextId();
         _address = new Address();
-        _items = new List<Item>();
+        _items = new ObservableCollection<Item>();
         _statusHistory = new Dictionary<DateTime, OrderStatus>();
         Status = OrderStatus.New;
     }
@@ -162,7 +163,7 @@ public class Order : IEquatable<Order>, ICloneable
     /// </summary>
     /// <param name="address">Адрес доставки.</param>
     /// <param name="items">Список товаров.</param>
-    public Order(Address address, List<Item> items)
+    public Order(Address address, ObservableCollection<Item> items)
     {
         _id = IdGenerator.GetNextId();
         Address = address;
@@ -174,7 +175,7 @@ public class Order : IEquatable<Order>, ICloneable
     /// <inheritdoc />
     public virtual object Clone()
     {
-        var clonedItems = new List<Item>(_items.Count);
+        var clonedItems = new ObservableCollection<Item>();
         foreach (var item in _items)
         {
             clonedItems.Add((Item)item.Clone());

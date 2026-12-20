@@ -1,3 +1,4 @@
+using System.Collections.ObjectModel;
 using System.Text.Json.Serialization;
 using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
@@ -64,7 +65,7 @@ public class PriorityOrder : Order
     /// <param name="items">Список товаров.</param>
     /// <param name="deliveryDate">Желаемая дата доставки.</param>
     /// <param name="deliveryTime">Желаемое время доставки.</param>
-    public PriorityOrder(Address address, List<Item> items, DateTime deliveryDate, string deliveryTime)
+    public PriorityOrder(Address address, ObservableCollection<Item> items, DateTime deliveryDate, string deliveryTime)
         : base(address, items)
     {
         DeliveryDate = deliveryDate;
@@ -74,7 +75,7 @@ public class PriorityOrder : Order
     /// <inheritdoc />
     public override object Clone()
     {
-        var clonedItems = new List<Item>(Items.Count);
+        var clonedItems = new ObservableCollection<Item>();
         foreach (var item in Items)
         {
             clonedItems.Add((Item)item.Clone());

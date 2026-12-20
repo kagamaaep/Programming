@@ -39,20 +39,18 @@ public partial class MainForm : Form
         priorityTabPage.Controls.Add(priorityOrdersTab);
         tabControl1.TabPages.Add(priorityTabPage);
 
-        tabControl1.SelectedIndexChanged += TabControl1_SelectedIndexChanged;
+        _itemsTab.ItemsChanged += ItemsTab_ItemsChanged;
+        _store.Items.CollectionChanged += (s, e) =>
+            System.Diagnostics.Debug.WriteLine($"Store.Items changed: {e.Action}");
+        _store.Customers.CollectionChanged += (s, e) =>
+            System.Diagnostics.Debug.WriteLine($"Store.Customers changed: {e.Action}");
         FormClosing += MainForm_FormClosing;
     }
 
-    private void TabControl1_SelectedIndexChanged(object sender, EventArgs e)
+    private void ItemsTab_ItemsChanged(object? sender, EventArgs e)
     {
-        if (tabControl1.SelectedIndex == 2)
-        {
-            cartsTab1.RefreshData();
-        }
-        else if (tabControl1.SelectedIndex == 3)
-        {
-            ordersTab1.RefreshData();
-        }
+        cartsTab1.RefreshData();
+        ordersTab1.RefreshData();
     }
 
     private void MainForm_FormClosing(object? sender, FormClosingEventArgs e)

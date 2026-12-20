@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Services;
+using System.Collections.ObjectModel;
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model;
 
@@ -7,13 +8,13 @@ namespace ObjectOrientedPractics.Model;
 /// </summary>
 public class Store : ICloneable, IEquatable<Store>
 {
-    private List<Item> _items;
-    private List<Customer> _customers;
+    private ObservableCollection<Item> _items;
+    private ObservableCollection<Customer> _customers;
 
     /// <summary>
     /// Возвращает и задаёт список товаров.
     /// </summary>
-    public List<Item> Items
+    public ObservableCollection<Item> Items
     {
         get
         {
@@ -29,7 +30,7 @@ public class Store : ICloneable, IEquatable<Store>
     /// <summary>
     /// Возвращает и задаёт список покупателей.
     /// </summary>
-    public List<Customer> Customers
+    public ObservableCollection<Customer> Customers
     {
         get
         {
@@ -47,8 +48,8 @@ public class Store : ICloneable, IEquatable<Store>
     /// </summary>
     public Store()
     {
-        _items = new List<Item>();
-        _customers = new List<Customer>();
+        _items = new ObservableCollection<Item>();
+        _customers = new ObservableCollection<Customer>();
     }
 
     /// <summary>

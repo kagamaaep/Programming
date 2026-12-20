@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+using System.Collections.ObjectModel;
+using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Discounts;
 using ObjectOrientedPractics.Model.Orders;
@@ -16,7 +17,7 @@ public partial class CustomersTab : UserControl
     private const string SortByNameDescOption = "Name (Descending)";
     private const string SortByIdOption = "ID";
 
-    private List<Customer> _customers = new List<Customer>();
+    private ObservableCollection<Customer> _customers = new ObservableCollection<Customer>();
     private List<Customer> _displayedCustomers = new List<Customer>();
     private bool _isUpdatingBirthday;
     private bool _isUpdatingListBox;
@@ -25,7 +26,7 @@ public partial class CustomersTab : UserControl
     /// Возвращает и задает список покупателей вкладки.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public List<Customer> Customers
+    public ObservableCollection<Customer> Customers
     {
         get
         {
@@ -43,7 +44,7 @@ public partial class CustomersTab : UserControl
     /// Возвращает и задает список товаров магазина для генерации случайных заказов.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public List<Item> Items { get; set; } = new List<Item>();
+    public ObservableCollection<Item> Items { get; set; } = new ObservableCollection<Item>();
 
     /// <summary>
     /// Создает экземпляр класса <see cref="CustomersTab"/> и инициализирует компоненты.
@@ -331,7 +332,7 @@ public partial class CustomersTab : UserControl
         string query = FindTextBox?.Text.Trim() ?? string.Empty;
         List<Customer> filtered = string.IsNullOrEmpty(query)
             ? new List<Customer>(_customers)
-            : DataTools.Filter(_customers, customer =>
+            : DataTools.Filter(_customers.ToList(), customer =>
                 customer.FullName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 customer.Id.ToString().Contains(query, StringComparison.OrdinalIgnoreCase));
 

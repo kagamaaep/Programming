@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Services;
+using System.Collections.ObjectModel;
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model;
 
@@ -7,12 +8,12 @@ namespace ObjectOrientedPractics.Model;
 /// </summary>
 public class Cart : ICloneable
 {
-    private List<Item> _items = new List<Item>();
+    private ObservableCollection<Item> _items = new ObservableCollection<Item>();
 
     /// <summary>
     /// Возвращает и задает список товаров в корзине.
     /// </summary>
-    public List<Item> Items
+    public ObservableCollection<Item> Items
     {
         get
         {

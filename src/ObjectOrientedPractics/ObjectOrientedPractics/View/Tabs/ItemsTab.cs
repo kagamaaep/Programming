@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Model.Enums;
+using System.Collections.ObjectModel;
+using ObjectOrientedPractics.Model.Enums;
 using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Services;
@@ -14,7 +15,12 @@ public partial class ItemsTab : UserControl
     private const string SortByCostAscOption = "Cost (Ascending)";
     private const string SortByCostDescOption = "Cost (Descending)";
 
-    private List<Item> _items = new List<Item>();
+    private ObservableCollection<Item> _items = new ObservableCollection<Item>();
+
+    /// <summary>
+    /// Возникает при добавлении, удалении или редактировании товара.
+    /// </summary>
+    public event EventHandler<EventArgs>? ItemsChanged;
     private List<Item> _displayedItems = new List<Item>();
     private bool _isUpdatingListBox;
 
@@ -22,7 +28,7 @@ public partial class ItemsTab : UserControl
     /// Возвращает и задает список товаров вкладки.
     /// </summary>
     [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
-    public List<Item> Items
+    public ObservableCollection<Item> Items
     {
         get
         {
@@ -99,6 +105,7 @@ public partial class ItemsTab : UserControl
 
         _items.Add(newItem);
         UpdateDisplayedItems(newItem);
+        ItemsChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void RemoveButton_Click(object sender, EventArgs e)
@@ -131,6 +138,8 @@ public partial class ItemsTab : UserControl
         {
             ClearItemFields();
         }
+
+        ItemsChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void GenerateButton_Click(object sender, EventArgs e)
@@ -138,6 +147,7 @@ public partial class ItemsTab : UserControl
         Item randomItem = ItemFactory.GenerateItem();
         _items.Add(randomItem);
         UpdateDisplayedItems(randomItem);
+        ItemsChanged?.Invoke(this, EventArgs.Empty);
     }
 
     private void CostTextBox_TextChanged(object sender, EventArgs e)
@@ -152,6 +162,7 @@ public partial class ItemsTab : UserControl
         {
             selectedItem.Cost = double.Parse(CostTextBox.Text);
             CostTextBox.BackColor = Color.White;
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
         catch (Exception)
         {
@@ -177,6 +188,7 @@ public partial class ItemsTab : UserControl
             ItemsListBox.Items[index] = selectedItem;
             _isUpdatingListBox = false;
             NameTextBox.SelectionStart = selectionStart;
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
         catch (Exception)
         {
@@ -197,6 +209,7 @@ public partial class ItemsTab : UserControl
         {
             selectedItem.Info = InfoTextBox.Text;
             InfoTextBox.BackColor = Color.White;
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
         catch (Exception)
         {
@@ -212,9 +225,10 @@ public partial class ItemsTab : UserControl
         }
 
         Item selectedItem = _displayedItems[ItemsListBox.SelectedIndex];
-        if (CategoryComboBox.SelectedItem is Category selectedCategory)
+        if (CategoryComboBox.SelectedItem is Category selectedCategory && selectedItem.Category != selectedCategory)
         {
             selectedItem.Category = selectedCategory;
+            ItemsChanged?.Invoke(this, EventArgs.Empty);
         }
     }
 
@@ -239,7 +253,7 @@ public partial class ItemsTab : UserControl
         string query = FindTextBox?.Text.Trim() ?? string.Empty;
         List<Item> filtered = string.IsNullOrEmpty(query)
             ? new List<Item>(_items)
-            : DataTools.Filter(_items, item => item.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
+            : DataTools.Filter(_items.ToList(), item => item.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
 
         Func<Item, Item, bool> comparer = OrderByComboBox?.SelectedItem?.ToString() switch
         {
