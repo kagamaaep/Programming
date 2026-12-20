@@ -8,7 +8,7 @@ namespace ObjectOrientedPractics.Model;
 /// <summary>
 /// Представляет покупателя магазина с уникальным идентификатором, именем, адресом, корзиной, списком заказов и скидок.
 /// </summary>
-public class Customer
+public class Customer : ICloneable, IEquatable<Customer>
 {
     private readonly int _id;
     private string _fullName;
@@ -154,5 +154,87 @@ public class Customer
     public override string ToString()
     {
         return FullName;
+    }
+
+    /// <summary>
+    /// Выполняет глубокое копирование покупателя, включая адрес, корзину, заказы (вместе с товарами) и скидки.
+    /// </summary>
+    /// <returns>Независимая копия объекта <see cref="Customer"/>.</returns>
+    public object Clone()
+    {
+        var copy = new Customer(FullName, (Address)Address.Clone())
+        {
+            Cart = (Cart)Cart.Clone(),
+            IsPriority = IsPriority,
+            _birthday = _birthday
+        };
+
+        var clonedOrders = new List<Order>(Orders.Count);
+        foreach (var order in Orders)
+        {
+            clonedOrders.Add((Order)order.Clone());
+        }
+        copy.Orders = clonedOrders;
+
+        var clonedDiscounts = new List<IDiscount>(Discounts.Count);
+        foreach (var discount in Discounts)
+        {
+            clonedDiscounts.Add((IDiscount)discount.Clone());
+        }
+        copy.Discounts = clonedDiscounts;
+
+        return copy;
+    }
+
+    /// <inheritdoc />
+    public bool Equals(Customer? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return FullName == other.FullName
+            && Address.Equals(other.Address)
+            && IsPriority == other.IsPriority
+            && Birthday == other.Birthday
+            && Cart.Items.SequenceEqual(other.Cart.Items)
+            && Orders.SequenceEqual(other.Orders)
+            && Discounts.SequenceEqual(other.Discounts);
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as Customer);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(FullName);
+        hash.Add(Address);
+        hash.Add(IsPriority);
+        hash.Add(Birthday);
+        foreach (var item in Cart.Items)
+        {
+            hash.Add(item);
+        }
+        foreach (var order in Orders)
+        {
+            hash.Add(order);
+        }
+        foreach (var discount in Discounts)
+        {
+            hash.Add(discount);
+        }
+
+        return hash.ToHashCode();
     }
 }

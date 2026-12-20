@@ -9,7 +9,7 @@ namespace ObjectOrientedPractics.Model;
 [JsonDerivedType(typeof(PointsDiscount), typeDiscriminator: "points")]
 [JsonDerivedType(typeof(PercentDiscount), typeDiscriminator: "percent")]
 [JsonDerivedType(typeof(BirthdayDiscount), typeDiscriminator: "birthday")]
-public interface IDiscount
+public interface IDiscount : ICloneable
 {
     /// <summary>
     /// Возвращает текстовую информацию о скидке.

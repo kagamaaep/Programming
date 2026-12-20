@@ -1,4 +1,4 @@
-using ObjectOrientedPractics.Model.Enums;
+﻿using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model;
@@ -6,7 +6,7 @@ namespace ObjectOrientedPractics.Model;
 /// <summary>
 /// Представляет модель товара с Id, именем, описанием и стоимостью.
 /// </summary>
-public class Item
+public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
 {
     private readonly int _id;
     private string _name = string.Empty;
@@ -34,7 +34,7 @@ public class Item
             _name = value;
         }
     }
-    
+
     /// <summary>
     /// Возвращает и задаёт информацию о товаре.
     /// </summary>
@@ -68,7 +68,7 @@ public class Item
             _cost = value;
         }
     }
-    
+
     /// <summary>
     /// Возвращает и задаёт категорию товара.
     /// </summary>
@@ -79,7 +79,7 @@ public class Item
     /// </summary>
     public Item()
     {
-        _id=IdGenerator.GetNextId();
+        _id = IdGenerator.GetNextId();
     }
 
     /// <summary>
@@ -97,10 +97,58 @@ public class Item
         Category = category;
         _id = IdGenerator.GetNextId();
     }
-    
+
     /// <summary>
     /// Возвращает строковое представление текущего товара для отображения в интерфейсе.
     /// </summary>
     /// <returns>Название товара.</returns>
     public override string ToString() { return Name; }
+
+    /// <inheritdoc />
+    public object Clone()
+    {
+        return new Item(Name, Info, Cost, Category);
+    }
+
+    /// <inheritdoc />
+    public bool Equals(Item? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return Name == other.Name
+            && Info == other.Info
+            && Cost.Equals(other.Cost)
+            && Category == other.Category;
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as Item);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Name, Info, Cost, Category);
+    }
+
+    /// <inheritdoc />
+    public int CompareTo(Item? other)
+    {
+        if (other is null)
+        {
+            return 1;
+        }
+
+        return Cost.CompareTo(other.Cost);
+    }
 }

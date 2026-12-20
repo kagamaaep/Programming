@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
@@ -9,7 +9,7 @@ namespace ObjectOrientedPractics.Model.Orders;
 /// </summary>
 [JsonDerivedType(typeof(Order), typeDiscriminator: "order")]
 [JsonDerivedType(typeof(PriorityOrder), typeDiscriminator: "priorityOrder")]
-public class Order
+public class Order : IEquatable<Order>, ICloneable
 {
     private readonly int _id;
     private Address _address;
@@ -169,5 +169,70 @@ public class Order
         Items = items;
         _statusHistory = new Dictionary<DateTime, OrderStatus>();
         Status = OrderStatus.New;
+    }
+
+    /// <inheritdoc />
+    public virtual object Clone()
+    {
+        var clonedItems = new List<Item>(_items.Count);
+        foreach (var item in _items)
+        {
+            clonedItems.Add((Item)item.Clone());
+        }
+
+        var copy = new Order((Address)Address.Clone(), clonedItems)
+        {
+            DiscountAmount = DiscountAmount,
+            _status = _status,
+            _statusHistory = new Dictionary<DateTime, OrderStatus>(_statusHistory)
+        };
+
+        return copy;
+    }
+
+    /// <inheritdoc />
+    public virtual bool Equals(Order? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        if (GetType() != other.GetType())
+        {
+            return false;
+        }
+
+        return Address.Equals(other.Address)
+            && Status == other.Status
+            && DiscountAmount.Equals(other.DiscountAmount)
+            && Items.SequenceEqual(other.Items);
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as Order);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(GetType());
+        hash.Add(Address);
+        hash.Add(Status);
+        hash.Add(DiscountAmount);
+        foreach (var item in Items)
+        {
+            hash.Add(item);
+        }
+
+        return hash.ToHashCode();
     }
 }

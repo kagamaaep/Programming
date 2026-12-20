@@ -5,7 +5,7 @@ namespace ObjectOrientedPractics.Model.Discounts;
 /// <summary>
 /// Представляет скидку по дню рождения (10% на все товары в течение недели до и после дня рождения).
 /// </summary>
-public class BirthdayDiscount : IDiscount
+public class BirthdayDiscount : IDiscount, IEquatable<BirthdayDiscount>
 {
     private const int DiscountPercent = 10;
     private const int DaysWindow = 7;
@@ -59,6 +59,40 @@ public class BirthdayDiscount : IDiscount
     public void Update(List<Item> items)
     {
         // Скидка по дню рождения не накапливается и не расходуется.
+    }
+
+    /// <inheritdoc />
+    public object Clone()
+    {
+        return new BirthdayDiscount(Birthday);
+    }
+
+    /// <inheritdoc />
+    public bool Equals(BirthdayDiscount? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return Birthday == other.Birthday;
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as BirthdayDiscount);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        return Birthday.GetHashCode();
     }
 
     /// <summary>

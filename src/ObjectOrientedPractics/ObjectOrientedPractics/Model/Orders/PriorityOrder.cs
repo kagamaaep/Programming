@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model.Orders;
@@ -68,5 +69,43 @@ public class PriorityOrder : Order
     {
         DeliveryDate = deliveryDate;
         DeliveryTime = deliveryTime;
+    }
+
+    /// <inheritdoc />
+    public override object Clone()
+    {
+        var clonedItems = new List<Item>(Items.Count);
+        foreach (var item in Items)
+        {
+            clonedItems.Add((Item)item.Clone());
+        }
+
+        var copy = new PriorityOrder((Address)Address.Clone(), clonedItems, DeliveryDate, DeliveryTime)
+        {
+            DiscountAmount = DiscountAmount,
+            Status = Status,
+            StatusHistory = new Dictionary<DateTime, OrderStatus>(StatusHistory)
+        };
+
+        return copy;
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(Order? other)
+    {
+        if (other is not PriorityOrder priorityOther)
+        {
+            return false;
+        }
+
+        return base.Equals(other)
+            && DeliveryDate == priorityOther.DeliveryDate
+            && DeliveryTime == priorityOther.DeliveryTime;
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(base.GetHashCode(), DeliveryDate, DeliveryTime);
     }
 }

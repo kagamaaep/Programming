@@ -1,17 +1,18 @@
 ﻿using ObjectOrientedPractics.Services;
+
 namespace ObjectOrientedPractics.Model;
 
 /// <summary>
 /// Представляет адрес доставки.
 /// </summary>
-public class Address
+public class Address : ICloneable, IEquatable<Address>
 {
     private int _index;
     private string _country = String.Empty;
     private string _city = String.Empty;
     private string _street = String.Empty;
-    private string _building  = String.Empty;
-    private string _apartment  = String.Empty;
+    private string _building = String.Empty;
+    private string _apartment = String.Empty;
 
     /// <summary>
     /// Возвращает и задаёт почтовый индекс.
@@ -50,7 +51,7 @@ public class Address
     /// <summary>
     /// Возвращает и задаёт город.
     /// </summary>
-    /// /// <exception cref="ArgumentException">Выбрасывается, если длина строки больше 50 символов.</exception>
+    /// <exception cref="ArgumentException">Выбрасывается, если длина строки больше 50 символов.</exception>
     public string City
     {
         get
@@ -59,11 +60,11 @@ public class Address
         }
         set
         {
-            ValueValidator.AssertStringOnLength(value,50, nameof(City));
+            ValueValidator.AssertStringOnLength(value, 50, nameof(City));
             _city = value;
         }
     }
-    
+
     /// <summary>
     /// Возвращает и задаёт улицу.
     /// </summary>
@@ -93,7 +94,7 @@ public class Address
         }
         set
         {
-            ValueValidator.AssertStringOnLength(value,10, nameof(Building));
+            ValueValidator.AssertStringOnLength(value, 10, nameof(Building));
             _building = value;
         }
     }
@@ -110,7 +111,7 @@ public class Address
         }
         set
         {
-            ValueValidator.AssertStringOnLength(value,10, nameof(Apartment));
+            ValueValidator.AssertStringOnLength(value, 10, nameof(Apartment));
             _apartment = value;
         }
     }
@@ -130,7 +131,7 @@ public class Address
     }
 
     /// <summary>
-    /// Создаёт экземпляр кдасса <see cref="Address"/> с заданными параметрами.
+    /// Создаёт экземпляр класса <see cref="Address"/> с заданными параметрами.
     /// </summary>
     /// <param name="index">Почтовый индекс. Должен быть целым шестизначным числом.</param>
     /// <param name="country">Страна/регион. Должно быть не более 50 символов.</param>
@@ -146,5 +147,44 @@ public class Address
         Street = street;
         Building = building;
         Apartment = apartment;
+    }
+
+    /// <inheritdoc />
+    public object Clone()
+    {
+        return new Address(Index, Country, City, Street, Building, Apartment);
+    }
+
+    /// <inheritdoc />
+    public bool Equals(Address? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return Index == other.Index
+            && Country == other.Country
+            && City == other.City
+            && Street == other.Street
+            && Building == other.Building
+            && Apartment == other.Apartment;
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as Address);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Index, Country, City, Street, Building, Apartment);
     }
 }

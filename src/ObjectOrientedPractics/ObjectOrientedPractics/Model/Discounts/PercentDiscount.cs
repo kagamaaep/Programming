@@ -1,4 +1,4 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.Model.Discounts;
@@ -6,7 +6,7 @@ namespace ObjectOrientedPractics.Model.Discounts;
 /// <summary>
 /// Представляет процентную скидку на конкретную категорию товаров (от 1% до 10%).
 /// </summary>
-public class PercentDiscount : IDiscount
+public class PercentDiscount : IDiscount, IComparable<PercentDiscount>, IEquatable<PercentDiscount>
 {
     private const int MinDiscount = 1;
     private const int MaxDiscount = 10;
@@ -103,6 +103,57 @@ public class PercentDiscount : IDiscount
         TotalSpent += CalculateCategoryTotal(items);
         int calculatedDiscount = MinDiscount + (int)(TotalSpent / StepAmount);
         CurrentDiscount = Math.Min(MaxDiscount, calculatedDiscount);
+    }
+
+    /// <inheritdoc />
+    public object Clone()
+    {
+        return new PercentDiscount(Category)
+        {
+            CurrentDiscount = CurrentDiscount,
+            TotalSpent = TotalSpent
+        };
+    }
+
+    /// <inheritdoc />
+    public int CompareTo(PercentDiscount? other)
+    {
+        if (other is null)
+        {
+            return 1;
+        }
+
+        return CurrentDiscount.CompareTo(other.CurrentDiscount);
+    }
+
+    /// <inheritdoc />
+    public bool Equals(PercentDiscount? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return Category == other.Category
+            && CurrentDiscount == other.CurrentDiscount
+            && TotalSpent.Equals(other.TotalSpent);
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as PercentDiscount);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(Category, CurrentDiscount, TotalSpent);
     }
 
     private double CalculateCategoryTotal(List<Item> items)

@@ -1,11 +1,11 @@
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace ObjectOrientedPractics.Model.Discounts;
 
 /// <summary>
 /// Представляет накопительную скидку в баллах (1 балл = 1 рубль скидки).
 /// </summary>
-public class PointsDiscount : IDiscount
+public class PointsDiscount : IDiscount, IComparable<PointsDiscount>, IEquatable<PointsDiscount>
 {
     private int _points;
 
@@ -82,6 +82,51 @@ public class PointsDiscount : IDiscount
         double total = CalculateTotal(items);
         int earnedPoints = (int)Math.Ceiling(total * 0.1);
         Points += earnedPoints;
+    }
+
+    /// <inheritdoc />
+    public object Clone()
+    {
+        return new PointsDiscount(Points);
+    }
+
+    /// <inheritdoc />
+    public int CompareTo(PointsDiscount? other)
+    {
+        if (other is null)
+        {
+            return 1;
+        }
+
+        return Points.CompareTo(other.Points);
+    }
+
+    /// <inheritdoc />
+    public bool Equals(PointsDiscount? other)
+    {
+        if (other is null)
+        {
+            return false;
+        }
+
+        if (ReferenceEquals(this, other))
+        {
+            return true;
+        }
+
+        return Points == other.Points;
+    }
+
+    /// <inheritdoc />
+    public override bool Equals(object? obj)
+    {
+        return Equals(obj as PointsDiscount);
+    }
+
+    /// <inheritdoc />
+    public override int GetHashCode()
+    {
+        return Points.GetHashCode();
     }
 
     private static double CalculateTotal(List<Item> items)

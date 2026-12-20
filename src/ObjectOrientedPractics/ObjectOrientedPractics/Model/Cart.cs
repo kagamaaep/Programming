@@ -5,7 +5,7 @@ namespace ObjectOrientedPractics.Model;
 /// <summary>
 /// Представляет корзину товаров покупателя.
 /// </summary>
-public class Cart
+public class Cart : ICloneable
 {
     private List<Item> _items = new List<Item>();
 
@@ -52,5 +52,17 @@ public class Cart
     /// </summary>
     public Cart()
     {
+    }
+
+    /// <inheritdoc />
+    public object Clone()
+    {
+        var copy = new Cart();
+        foreach (var item in _items)
+        {
+            copy.Items.Add((Item)item.Clone());
+        }
+
+        return copy;
     }
 }
