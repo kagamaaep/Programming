@@ -1,10 +1,12 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
+using ObjectOrientedPractics.Model.Discounts;
+using ObjectOrientedPractics.Model.Orders;
 using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.Model;
 
 /// <summary>
-/// Представляет покупателя магазина с уникальным идентификатором, именем, адресом, корзиной и списком заказов.
+/// Представляет покупателя магазина с уникальным идентификатором, именем, адресом, корзиной, списком заказов и скидок.
 /// </summary>
 public class Customer
 {
@@ -13,7 +15,9 @@ public class Customer
     private Address _address;
     private Cart _cart;
     private List<Order> _orders;
+    private List<IDiscount> _discounts;
     private bool _isPriority;
+    private DateTime _birthday = new DateTime(2000, 1, 1);
 
     /// <summary>
     /// Возвращает уникальный идентификатор покупателя.
@@ -68,7 +72,43 @@ public class Customer
         get { return _orders; }
         set { _orders = value; }
     }
-    
+
+    /// <summary>
+    /// Возвращает и задает список скидок покупателя.
+    /// </summary>
+    public List<IDiscount> Discounts
+    {
+        get { return _discounts; }
+        set
+        {
+            ValueValidator.AssertValueNotNull(value, nameof(Discounts));
+            _discounts = value;
+        }
+    }
+
+    /// <summary>
+    /// Возвращает и задает дату рождения покупателя.
+    /// </summary>
+    public DateTime Birthday
+    {
+        get { return _birthday; }
+        set
+        {
+            _birthday = value.Date;
+
+            if (_discounts != null)
+            {
+                foreach (var discount in _discounts)
+                {
+                    if (discount is BirthdayDiscount birthdayDiscount)
+                    {
+                        birthdayDiscount.Birthday = _birthday;
+                    }
+                }
+            }
+        }
+    }
+
     /// <summary>
     /// Возвращает и задает признак приоритетного покупателя.
     /// </summary>
@@ -89,6 +129,7 @@ public class Customer
         _address = new Address();
         _cart = new Cart();
         _orders = new List<Order>();
+        _discounts = new List<IDiscount> { new PointsDiscount(), new BirthdayDiscount(_birthday) };
     }
 
     /// <summary>
@@ -103,6 +144,7 @@ public class Customer
         Address = address;
         _cart = new Cart();
         _orders = new List<Order>();
+        _discounts = new List<IDiscount> { new PointsDiscount(), new BirthdayDiscount(_birthday) };
     }
 
     /// <summary>

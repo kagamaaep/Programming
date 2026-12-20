@@ -1,5 +1,7 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Model.Orders;
 
 namespace ObjectOrientedPractics.View.Controls;
 
@@ -72,6 +74,7 @@ public partial class OrderControl : UserControl
             addressControl1.Address = new Address();
             OrderItemsListBox.Items.Clear();
             AmountValueLabel.Text = "0.00";
+            TotalValueLabel.Text = "0.00";
             return;
         }
 
@@ -99,6 +102,7 @@ public partial class OrderControl : UserControl
         }
 
         AmountValueLabel.Text = _selectedOrder.Amount.ToString("F2");
+        TotalValueLabel.Text = _selectedOrder.Total.ToString("F2");
     }
 
     private void StatusComboBox_SelectedIndexChanged(object sender, EventArgs e)

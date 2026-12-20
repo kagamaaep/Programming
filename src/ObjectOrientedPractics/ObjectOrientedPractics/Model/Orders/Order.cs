@@ -1,7 +1,8 @@
-﻿using System.Text.Json.Serialization;
+using System.Text.Json.Serialization;
+using ObjectOrientedPractics.Model.Enums;
 using ObjectOrientedPractics.Services;
 
-namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractics.Model.Orders;
 
 /// <summary>
 /// Представляет заказ покупателя с историей изменения статусов.
@@ -103,6 +104,20 @@ public class Order
 
             return total;
         }
+    }
+
+    /// <summary>
+    /// Возвращает и задает размер применённой к заказу скидки.
+    /// </summary>
+    public double DiscountAmount { get; set; }
+
+    /// <summary>
+    /// Возвращает итоговую стоимость заказа с учётом скидки.
+    /// </summary>
+    [JsonIgnore]
+    public double Total
+    {
+        get { return Math.Max(0.0, Amount - DiscountAmount); }
     }
 
     /// <summary>

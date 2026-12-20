@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 
 namespace ObjectOrientedPractics.View.Controls;
 
@@ -36,6 +36,8 @@ partial class OrderControl
         OrderItemsListBox = new System.Windows.Forms.ListBox();
         AmountLabel = new System.Windows.Forms.Label();
         AmountValueLabel = new System.Windows.Forms.Label();
+        TotalLabel = new System.Windows.Forms.Label();
+        TotalValueLabel = new System.Windows.Forms.Label();
         PriorityOptionsPanel.SuspendLayout();
         SuspendLayout();
         // 
@@ -169,31 +171,55 @@ partial class OrderControl
         // 
         // AmountLabel
         // 
-        AmountLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+        AmountLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
         AmountLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-        AmountLabel.Location = new System.Drawing.Point(188, 408);
+        AmountLabel.Location = new System.Drawing.Point(6, 408);
         AmountLabel.Name = "AmountLabel";
-        AmountLabel.Size = new System.Drawing.Size(62, 23);
+        AmountLabel.Size = new System.Drawing.Size(60, 23);
         AmountLabel.TabIndex = 11;
         AmountLabel.Text = "Amount:";
-        AmountLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+        AmountLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         // 
         // AmountValueLabel
         // 
-        AmountValueLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
-        AmountValueLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-        AmountValueLabel.Location = new System.Drawing.Point(254, 405);
+        AmountValueLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
+        AmountValueLabel.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
+        AmountValueLabel.Location = new System.Drawing.Point(68, 406);
         AmountValueLabel.Name = "AmountValueLabel";
-        AmountValueLabel.Size = new System.Drawing.Size(124, 26);
+        AmountValueLabel.Size = new System.Drawing.Size(110, 26);
         AmountValueLabel.TabIndex = 12;
         AmountValueLabel.Text = "0.00";
-        AmountValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+        AmountValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // TotalLabel
+        // 
+        TotalLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+        TotalLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+        TotalLabel.Location = new System.Drawing.Point(202, 408);
+        TotalLabel.Name = "TotalLabel";
+        TotalLabel.Size = new System.Drawing.Size(50, 23);
+        TotalLabel.TabIndex = 13;
+        TotalLabel.Text = "Total:";
+        TotalLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+        // 
+        // TotalValueLabel
+        // 
+        TotalValueLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
+        TotalValueLabel.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
+        TotalValueLabel.Location = new System.Drawing.Point(256, 405);
+        TotalValueLabel.Name = "TotalValueLabel";
+        TotalValueLabel.Size = new System.Drawing.Size(122, 26);
+        TotalValueLabel.TabIndex = 14;
+        TotalValueLabel.Text = "0.00";
+        TotalValueLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         // 
         // OrderControl
         // 
         AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         BackColor = System.Drawing.Color.White;
+        Controls.Add(TotalValueLabel);
+        Controls.Add(TotalLabel);
         Controls.Add(AmountValueLabel);
         Controls.Add(AmountLabel);
         Controls.Add(OrderItemsListBox);
@@ -214,6 +240,8 @@ partial class OrderControl
         PerformLayout();
     }
 
+    private System.Windows.Forms.Label TotalValueLabel;
+    private System.Windows.Forms.Label TotalLabel;
     private System.Windows.Forms.Label SelectedOrderLabel;
     private System.Windows.Forms.Label IdLabel;
     private System.Windows.Forms.TextBox IdTextBox;

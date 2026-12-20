@@ -1,4 +1,4 @@
-﻿namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractics.Model.Enums;
 
 /// <summary>
 /// Перечисляет состояния заказа в процессе его выполнения.

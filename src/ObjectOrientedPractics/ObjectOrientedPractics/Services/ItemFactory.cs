@@ -1,4 +1,5 @@
-﻿using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Model;
 
 namespace ObjectOrientedPractics.Services;
 

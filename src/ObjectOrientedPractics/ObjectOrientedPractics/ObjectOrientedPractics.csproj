@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>WinExe</OutputType>
@@ -29,6 +29,9 @@
       </Compile>
       <Compile Update="View\Tabs\PriorityOrdersTab.cs">
         <SubType>UserControl</SubType>
+      </Compile>
+      <Compile Update="View\Forms\AddDiscountForm.cs">
+        <SubType>Form</SubType>
       </Compile>
     </ItemGroup>
 

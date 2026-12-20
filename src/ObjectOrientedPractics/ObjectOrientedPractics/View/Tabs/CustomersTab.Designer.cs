@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -30,6 +30,12 @@ partial class CustomersTab
         tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
         tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
         panel2 = new System.Windows.Forms.Panel();
+        RemoveDiscountButton = new System.Windows.Forms.Button();
+        AddDiscountButton = new System.Windows.Forms.Button();
+        DiscountsListBox = new System.Windows.Forms.ListBox();
+        DiscountsLabel = new System.Windows.Forms.Label();
+        BirthdayDateTimePicker = new System.Windows.Forms.DateTimePicker();
+        BirthdayLabel = new System.Windows.Forms.Label();
         IsPriorityCheckBox = new System.Windows.Forms.CheckBox();
         addressControl1 = new ObjectOrientedPractics.View.Controls.AddressControl();
         label4 = new System.Windows.Forms.Label();
@@ -153,13 +159,19 @@ partial class CustomersTab
         tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(0);
         tableLayoutPanel2.Name = "tableLayoutPanel2";
         tableLayoutPanel2.RowCount = 1;
-        tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
+        tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
         tableLayoutPanel2.Size = new System.Drawing.Size(356, 434);
         tableLayoutPanel2.TabIndex = 0;
         // 
         // panel2
         // 
         panel2.BackColor = System.Drawing.Color.White;
+        panel2.Controls.Add(RemoveDiscountButton);
+        panel2.Controls.Add(AddDiscountButton);
+        panel2.Controls.Add(DiscountsListBox);
+        panel2.Controls.Add(DiscountsLabel);
+        panel2.Controls.Add(BirthdayDateTimePicker);
+        panel2.Controls.Add(BirthdayLabel);
         panel2.Controls.Add(IsPriorityCheckBox);
         panel2.Controls.Add(addressControl1);
         panel2.Controls.Add(label4);
@@ -172,6 +184,67 @@ partial class CustomersTab
         panel2.Name = "panel2";
         panel2.Size = new System.Drawing.Size(350, 428);
         panel2.TabIndex = 0;
+        // 
+        // DiscountsLabel
+        // 
+        DiscountsLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)204));
+        DiscountsLabel.Location = new System.Drawing.Point(4, 282);
+        DiscountsLabel.Name = "DiscountsLabel";
+        DiscountsLabel.Size = new System.Drawing.Size(100, 20);
+        DiscountsLabel.TabIndex = 9;
+        DiscountsLabel.Text = "Discounts";
+        // 
+        // DiscountsListBox
+        // 
+        DiscountsListBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        DiscountsListBox.FormattingEnabled = true;
+        DiscountsListBox.IntegralHeight = false;
+        DiscountsListBox.Location = new System.Drawing.Point(4, 305);
+        DiscountsListBox.Name = "DiscountsListBox";
+        DiscountsListBox.Size = new System.Drawing.Size(256, 115);
+        DiscountsListBox.TabIndex = 10;
+        DiscountsListBox.SelectedIndexChanged += DiscountsListBox_SelectedIndexChanged;
+        // 
+        // AddDiscountButton
+        // 
+        AddDiscountButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+        AddDiscountButton.Location = new System.Drawing.Point(268, 305);
+        AddDiscountButton.Name = "AddDiscountButton";
+        AddDiscountButton.Size = new System.Drawing.Size(76, 30);
+        AddDiscountButton.TabIndex = 11;
+        AddDiscountButton.Text = "Add";
+        AddDiscountButton.UseVisualStyleBackColor = true;
+        AddDiscountButton.Click += AddDiscountButton_Click;
+        // 
+        // RemoveDiscountButton
+        // 
+        RemoveDiscountButton.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right));
+        RemoveDiscountButton.Location = new System.Drawing.Point(268, 342);
+        RemoveDiscountButton.Name = "RemoveDiscountButton";
+        RemoveDiscountButton.Size = new System.Drawing.Size(76, 30);
+        RemoveDiscountButton.TabIndex = 12;
+        RemoveDiscountButton.Text = "Remove";
+        RemoveDiscountButton.UseVisualStyleBackColor = true;
+        RemoveDiscountButton.Click += RemoveDiscountButton_Click;
+        // 
+        // BirthdayLabel
+        // 
+        BirthdayLabel.Location = new System.Drawing.Point(175, 84);
+        BirthdayLabel.Name = "BirthdayLabel";
+        BirthdayLabel.Size = new System.Drawing.Size(58, 23);
+        BirthdayLabel.TabIndex = 13;
+        BirthdayLabel.Text = "Birthday:";
+        BirthdayLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // BirthdayDateTimePicker
+        // 
+        BirthdayDateTimePicker.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        BirthdayDateTimePicker.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+        BirthdayDateTimePicker.Location = new System.Drawing.Point(235, 84);
+        BirthdayDateTimePicker.Name = "BirthdayDateTimePicker";
+        BirthdayDateTimePicker.Size = new System.Drawing.Size(109, 23);
+        BirthdayDateTimePicker.TabIndex = 14;
+        BirthdayDateTimePicker.ValueChanged += BirthdayDateTimePicker_ValueChanged;
         // 
         // IsPriorityCheckBox
         // 
@@ -186,11 +259,11 @@ partial class CustomersTab
         // 
         // addressControl1
         // 
-        addressControl1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        addressControl1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
         addressControl1.BackColor = System.Drawing.Color.White;
         addressControl1.Location = new System.Drawing.Point(4, 114);
         addressControl1.Name = "addressControl1";
-        addressControl1.Size = new System.Drawing.Size(344, 314);
+        addressControl1.Size = new System.Drawing.Size(344, 162);
         addressControl1.TabIndex = 7;
         // 
         // label4
@@ -216,7 +289,7 @@ partial class CustomersTab
         FullNameTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
         FullNameTextBox.Location = new System.Drawing.Point(83, 57);
         FullNameTextBox.Name = "FullNameTextBox";
-        FullNameTextBox.Size = new System.Drawing.Size(204, 23);
+        FullNameTextBox.Size = new System.Drawing.Size(261, 23);
         FullNameTextBox.TabIndex = 6;
         FullNameTextBox.TextChanged += FullNameTextBox_TextChanged;
         // 
@@ -253,7 +326,13 @@ partial class CustomersTab
         ResumeLayout(false);
     }
 
+    private System.Windows.Forms.Button RemoveDiscountButton;
+    private System.Windows.Forms.Button AddDiscountButton;
+    private System.Windows.Forms.ListBox DiscountsListBox;
+    private System.Windows.Forms.Label DiscountsLabel;
     private ObjectOrientedPractics.View.Controls.AddressControl addressControl1;
+    private System.Windows.Forms.DateTimePicker BirthdayDateTimePicker;
+    private System.Windows.Forms.Label BirthdayLabel;
     private System.Windows.Forms.CheckBox IsPriorityCheckBox;
     private System.Windows.Forms.Button GenerateButton;
     private System.Windows.Forms.Button AddButton;

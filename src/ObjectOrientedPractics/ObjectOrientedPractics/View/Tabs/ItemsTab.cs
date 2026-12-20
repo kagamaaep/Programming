@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+using ObjectOrientedPractics.Model.Enums;
+using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Services;
 

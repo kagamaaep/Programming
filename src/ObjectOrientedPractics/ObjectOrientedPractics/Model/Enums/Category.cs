@@ -1,4 +1,4 @@
-﻿namespace ObjectOrientedPractics.Model;
+namespace ObjectOrientedPractics.Model.Enums;
 
 /// <summary>
 /// Представляет категорию товаров.
@@ -9,32 +9,32 @@ public enum Category
     /// Электроника.
     /// </summary>
     Electronics,
-    
+
     /// <summary>
     /// Бытовая техника.
     /// </summary>
     Appliances,
-    
+
     /// <summary>
     /// Одежда.
     /// </summary>
     Clothing,
-    
+
     /// <summary>
     /// Продукты питания.
     /// </summary>
     Groceries,
-    
+
     /// <summary>
     /// Товары для дома.
     /// </summary>
     HomeGoods,
-    
+
     /// <summary>
     /// Товары для спорта.
     /// </summary>
     Sports,
-    
+
     /// <summary>
     /// Другие товары.
     /// </summary>

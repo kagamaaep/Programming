@@ -1,10 +1,11 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Orders;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
 /// <summary>
-/// Представляет вкладку для управления корзиной покупателя и оформления заказов.
+/// Представляет вкладку для управления корзиной покупателя и оформления заказов со скидками.
 /// </summary>
 public partial class CartsTab : UserControl
 {
@@ -73,6 +74,7 @@ public partial class CartsTab : UserControl
         {
             CustomerComboBox.SelectedIndex = -1;
             CurrentCustomer = null;
+            UpdateDiscountsCheckedListBox();
             UpdateCartTextBox();
         }
     }
@@ -106,7 +108,26 @@ public partial class CartsTab : UserControl
     }
 
     /// <summary>
-    /// Обновляет список товаров в корзине текущего покупателя и общую стоимость.
+    /// Обновляет список скидок выбранного покупателя и включает все галочки по умолчанию.
+    /// </summary>
+    private void UpdateDiscountsCheckedListBox()
+    {
+        DiscountsCheckedListBox.ItemCheck -= DiscountsCheckedListBox_ItemCheck;
+        DiscountsCheckedListBox.Items.Clear();
+
+        if (CurrentCustomer != null && CurrentCustomer.Discounts != null)
+        {
+            foreach (IDiscount discount in CurrentCustomer.Discounts)
+            {
+                DiscountsCheckedListBox.Items.Add(discount.Info, true);
+            }
+        }
+
+        DiscountsCheckedListBox.ItemCheck += DiscountsCheckedListBox_ItemCheck;
+    }
+
+    /// <summary>
+    /// Обновляет список товаров в корзине текущего покупателя и итоговые суммы с учетом скидок.
     /// </summary>
     private void UpdateCartTextBox()
     {
@@ -115,17 +136,66 @@ public partial class CartsTab : UserControl
         if (CurrentCustomer == null || CurrentCustomer.Cart == null)
         {
             AmountValueLabel.Text = "0.00";
+            DiscountAmountValueLabel.Text = "0.00";
+            TotalValueLabel.Text = "0.00";
             return;
         }
 
         CartTextBox.Lines = CurrentCustomer.Cart.Items.Select(item => item.ToString()).ToArray();
-        AmountValueLabel.Text = CurrentCustomer.Cart.Amount.ToString("F2");
+        double amount = CurrentCustomer.Cart.Amount;
+        AmountValueLabel.Text = amount.ToString("F2");
+
+        UpdateDiscountsAmount();
+    }
+
+    /// <summary>
+    /// Пересчитывает размер доступной скидки и итоговую стоимость заказа на основе отмеченных скидок.
+    /// </summary>
+    private void UpdateDiscountsAmount()
+    {
+        if (CurrentCustomer == null || CurrentCustomer.Cart == null)
+        {
+            DiscountAmountValueLabel.Text = "0.00";
+            TotalValueLabel.Text = "0.00";
+            return;
+        }
+
+        double discountAmount = 0.0;
+        var items = CurrentCustomer.Cart.Items;
+
+        if (CurrentCustomer.Discounts != null)
+        {
+            for (int i = 0; i < CurrentCustomer.Discounts.Count && i < DiscountsCheckedListBox.Items.Count; i++)
+            {
+                if (DiscountsCheckedListBox.GetItemChecked(i))
+                {
+                    IDiscount discount = CurrentCustomer.Discounts[i];
+                    discountAmount += discount.Calculate(items);
+                }
+            }
+        }
+
+        double amount = CurrentCustomer.Cart.Amount;
+        double total = Math.Max(0.0, amount - discountAmount);
+
+        DiscountAmountValueLabel.Text = discountAmount.ToString("F2");
+        TotalValueLabel.Text = total.ToString("F2");
     }
 
     private void CustomerComboBox_SelectedIndexChanged(object sender, EventArgs e)
     {
         CurrentCustomer = CustomerComboBox.SelectedItem as Customer;
+        UpdateDiscountsCheckedListBox();
         UpdateCartTextBox();
+    }
+
+    private void DiscountsCheckedListBox_ItemCheck(object? sender, ItemCheckEventArgs e)
+    {
+        // Пересчет выполняется после фактического обновления состояния флажка.
+        if (IsHandleCreated)
+        {
+            BeginInvoke(new Action(UpdateDiscountsAmount));
+        }
     }
 
     private void AddToCartButton_Click(object sender, EventArgs e)
@@ -178,6 +248,26 @@ public partial class CartsTab : UserControl
         }
 
         var orderItems = new List<Item>(CurrentCustomer.Cart.Items);
+        double discountAmount = 0.0;
+
+        if (CurrentCustomer.Discounts != null)
+        {
+            // Применяем только выбранные скидки.
+            for (int i = 0; i < CurrentCustomer.Discounts.Count && i < DiscountsCheckedListBox.Items.Count; i++)
+            {
+                if (DiscountsCheckedListBox.GetItemChecked(i))
+                {
+                    IDiscount discount = CurrentCustomer.Discounts[i];
+                    discountAmount += discount.Apply(orderItems);
+                }
+            }
+
+            // Обновляем все скидки независимо от того, были ли они отмечены.
+            foreach (IDiscount discount in CurrentCustomer.Discounts)
+            {
+                discount.Update(orderItems);
+            }
+        }
 
         Order order = CurrentCustomer.IsPriority
             ? new PriorityOrder(
@@ -187,9 +277,12 @@ public partial class CartsTab : UserControl
                 PriorityOrder.DeliveryTimeRanges[0])
             : new Order(CurrentCustomer.Address, orderItems);
 
+        order.DiscountAmount = discountAmount;
+
         CurrentCustomer.Orders.Add(order);
         CurrentCustomer.Cart.Items.Clear();
 
+        UpdateDiscountsCheckedListBox();
         UpdateCartTextBox();
     }
 }

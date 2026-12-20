@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -32,6 +32,7 @@ partial class OrdersTab
         CustomerFullNameColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
         DeliveryAddressColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
         AmountColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        TotalColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
         OrderStatusColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
         OrdersLabel = new System.Windows.Forms.Label();
         orderControl1 = new ObjectOrientedPractics.View.Controls.OrderControl();
@@ -110,7 +111,7 @@ partial class OrdersTab
         OrdersDataGridView.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
         OrdersDataGridView.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
         OrdersDataGridView.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        OrdersDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { PriorityColumn, IdColumn, CreatedColumn, CustomerFullNameColumn, DeliveryAddressColumn, AmountColumn, OrderStatusColumn });
+        OrdersDataGridView.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] { PriorityColumn, IdColumn, CreatedColumn, CustomerFullNameColumn, DeliveryAddressColumn, AmountColumn, TotalColumn, OrderStatusColumn });
         OrdersDataGridView.Location = new System.Drawing.Point(3, 25);
         OrdersDataGridView.MultiSelect = false;
         OrdersDataGridView.Name = "OrdersDataGridView";
@@ -140,7 +141,7 @@ partial class OrdersTab
         // 
         // CreatedColumn
         // 
-        CreatedColumn.FillWeight = 95F;
+        CreatedColumn.FillWeight = 90F;
         CreatedColumn.HeaderText = "Created";
         CreatedColumn.Name = "CreatedColumn";
         CreatedColumn.ReadOnly = true;
@@ -148,7 +149,7 @@ partial class OrdersTab
         // 
         // CustomerFullNameColumn
         // 
-        CustomerFullNameColumn.FillWeight = 115F;
+        CustomerFullNameColumn.FillWeight = 110F;
         CustomerFullNameColumn.HeaderText = "Customer Full Name";
         CustomerFullNameColumn.Name = "CustomerFullNameColumn";
         CustomerFullNameColumn.ReadOnly = true;
@@ -156,7 +157,7 @@ partial class OrdersTab
         // 
         // DeliveryAddressColumn
         // 
-        DeliveryAddressColumn.FillWeight = 135F;
+        DeliveryAddressColumn.FillWeight = 125F;
         DeliveryAddressColumn.HeaderText = "Delivery Address";
         DeliveryAddressColumn.Name = "DeliveryAddressColumn";
         DeliveryAddressColumn.ReadOnly = true;
@@ -164,15 +165,23 @@ partial class OrdersTab
         // 
         // AmountColumn
         // 
-        AmountColumn.FillWeight = 75F;
+        AmountColumn.FillWeight = 70F;
         AmountColumn.HeaderText = "Amount";
         AmountColumn.Name = "AmountColumn";
         AmountColumn.ReadOnly = true;
         AmountColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
         // 
+        // TotalColumn
+        // 
+        TotalColumn.FillWeight = 70F;
+        TotalColumn.HeaderText = "Total";
+        TotalColumn.Name = "TotalColumn";
+        TotalColumn.ReadOnly = true;
+        TotalColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+        // 
         // OrderStatusColumn
         // 
-        OrderStatusColumn.FillWeight = 80F;
+        OrderStatusColumn.FillWeight = 75F;
         OrderStatusColumn.HeaderText = "Order Status";
         OrderStatusColumn.Name = "OrderStatusColumn";
         OrderStatusColumn.ReadOnly = true;
@@ -222,6 +231,7 @@ partial class OrdersTab
     private System.Windows.Forms.DataGridViewTextBoxColumn CustomerFullNameColumn;
     private System.Windows.Forms.DataGridViewTextBoxColumn DeliveryAddressColumn;
     private System.Windows.Forms.DataGridViewTextBoxColumn AmountColumn;
+    private System.Windows.Forms.DataGridViewTextBoxColumn TotalColumn;
     private System.Windows.Forms.DataGridViewTextBoxColumn OrderStatusColumn;
     private System.Windows.Forms.Label OrdersLabel;
     private ObjectOrientedPractics.View.Controls.OrderControl orderControl1;

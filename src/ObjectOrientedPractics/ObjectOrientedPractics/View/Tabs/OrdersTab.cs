@@ -1,5 +1,6 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Orders;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -101,6 +102,12 @@ public partial class OrdersTab : UserControl
                 ? result.OrderBy(e => e.Order.Amount)
                 : result.OrderByDescending(e => e.Order.Amount);
         }
+        else if (_sortColumnName == nameof(TotalColumn))
+        {
+            result = _sortAscending
+                ? result.OrderBy(e => e.Order.Total)
+                : result.OrderByDescending(e => e.Order.Total);
+        }
 
         _displayedEntries = result.ToList();
         RenderTable();
@@ -124,6 +131,7 @@ public partial class OrdersTab : UserControl
                 entry.Customer.FullName,
                 FormatAddress(entry.Order.Address),
                 entry.Order.Amount.ToString("F2"),
+                entry.Order.Total.ToString("F2"),
                 entry.Order.Status
             );
         }
@@ -167,7 +175,7 @@ public partial class OrdersTab : UserControl
 
         int rowIndex = OrdersDataGridView.SelectedRows[0].Index;
         OrdersDataGridView.Rows[rowIndex].Cells[2].Value = orderControl1.Order.Date;
-        OrdersDataGridView.Rows[rowIndex].Cells[6].Value = orderControl1.Order.Status;
+        OrdersDataGridView.Rows[rowIndex].Cells[7].Value = orderControl1.Order.Status;
     }
 
     private void FindTextBox_TextChanged(object sender, EventArgs e)
@@ -184,7 +192,9 @@ public partial class OrdersTab : UserControl
     {
         string columnName = OrdersDataGridView.Columns[e.ColumnIndex].Name;
 
-        if (columnName != nameof(IdColumn) && columnName != nameof(AmountColumn))
+        if (columnName != nameof(IdColumn) &&
+            columnName != nameof(AmountColumn) &&
+            columnName != nameof(TotalColumn))
         {
             return;
         }
