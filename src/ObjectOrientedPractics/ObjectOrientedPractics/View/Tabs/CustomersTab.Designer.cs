@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -21,6 +21,10 @@ partial class CustomersTab
     private void InitializeComponent()
     {
         panel1 = new System.Windows.Forms.Panel();
+        OrderByComboBox = new System.Windows.Forms.ComboBox();
+        OrderByLabel = new System.Windows.Forms.Label();
+        FindTextBox = new System.Windows.Forms.TextBox();
+        FindLabel = new System.Windows.Forms.Label();
         ButtonsLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
         AddButton = new System.Windows.Forms.Button();
         RemoveButton = new System.Windows.Forms.Button();
@@ -53,6 +57,10 @@ partial class CustomersTab
         // panel1
         // 
         panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+        panel1.Controls.Add(OrderByComboBox);
+        panel1.Controls.Add(OrderByLabel);
+        panel1.Controls.Add(FindTextBox);
+        panel1.Controls.Add(FindLabel);
         panel1.Controls.Add(ButtonsLayoutPanel);
         panel1.Controls.Add(CustomersListBox);
         panel1.Controls.Add(CustomersLabel);
@@ -61,6 +69,45 @@ partial class CustomersTab
         panel1.Name = "panel1";
         panel1.Size = new System.Drawing.Size(230, 428);
         panel1.TabIndex = 1;
+        // 
+        // FindLabel
+        // 
+        FindLabel.Location = new System.Drawing.Point(4, 24);
+        FindLabel.Name = "FindLabel";
+        FindLabel.Size = new System.Drawing.Size(36, 23);
+        FindLabel.TabIndex = 3;
+        FindLabel.Text = "Find:";
+        FindLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // FindTextBox
+        // 
+        FindTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        FindTextBox.Location = new System.Drawing.Point(44, 24);
+        FindTextBox.Name = "FindTextBox";
+        FindTextBox.Size = new System.Drawing.Size(182, 23);
+        FindTextBox.TabIndex = 4;
+        FindTextBox.TextChanged += FindTextBox_TextChanged;
+        // 
+        // OrderByLabel
+        // 
+        OrderByLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
+        OrderByLabel.Location = new System.Drawing.Point(4, 353);
+        OrderByLabel.Name = "OrderByLabel";
+        OrderByLabel.Size = new System.Drawing.Size(58, 23);
+        OrderByLabel.TabIndex = 5;
+        OrderByLabel.Text = "Order by:";
+        OrderByLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // OrderByComboBox
+        // 
+        OrderByComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        OrderByComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        OrderByComboBox.FormattingEnabled = true;
+        OrderByComboBox.Location = new System.Drawing.Point(64, 353);
+        OrderByComboBox.Name = "OrderByComboBox";
+        OrderByComboBox.Size = new System.Drawing.Size(162, 23);
+        OrderByComboBox.TabIndex = 6;
+        OrderByComboBox.SelectedIndexChanged += OrderByComboBox_SelectedIndexChanged;
         // 
         // ButtonsLayoutPanel
         // 
@@ -117,9 +164,9 @@ partial class CustomersTab
         CustomersListBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
         CustomersListBox.FormattingEnabled = true;
         CustomersListBox.IntegralHeight = false;
-        CustomersListBox.Location = new System.Drawing.Point(3, 20);
+        CustomersListBox.Location = new System.Drawing.Point(3, 52);
         CustomersListBox.Name = "CustomersListBox";
-        CustomersListBox.Size = new System.Drawing.Size(227, 357);
+        CustomersListBox.Size = new System.Drawing.Size(227, 295);
         CustomersListBox.TabIndex = 1;
         CustomersListBox.SelectedIndexChanged += CustomersListBox_SelectedIndexChanged;
         // 
@@ -128,7 +175,7 @@ partial class CustomersTab
         CustomersLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)204));
         CustomersLabel.Location = new System.Drawing.Point(4, 4);
         CustomersLabel.Name = "CustomersLabel";
-        CustomersLabel.Size = new System.Drawing.Size(100, 23);
+        CustomersLabel.Size = new System.Drawing.Size(100, 19);
         CustomersLabel.TabIndex = 0;
         CustomersLabel.Text = "Customers";
         // 
@@ -318,6 +365,7 @@ partial class CustomersTab
         Controls.Add(tableLayoutPanel1);
         Size = new System.Drawing.Size(592, 434);
         panel1.ResumeLayout(false);
+        panel1.PerformLayout();
         ButtonsLayoutPanel.ResumeLayout(false);
         tableLayoutPanel1.ResumeLayout(false);
         tableLayoutPanel2.ResumeLayout(false);
@@ -326,6 +374,10 @@ partial class CustomersTab
         ResumeLayout(false);
     }
 
+    private System.Windows.Forms.ComboBox OrderByComboBox;
+    private System.Windows.Forms.Label OrderByLabel;
+    private System.Windows.Forms.TextBox FindTextBox;
+    private System.Windows.Forms.Label FindLabel;
     private System.Windows.Forms.Button RemoveDiscountButton;
     private System.Windows.Forms.Button AddDiscountButton;
     private System.Windows.Forms.ListBox DiscountsListBox;

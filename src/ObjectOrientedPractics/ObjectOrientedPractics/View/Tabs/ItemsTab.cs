@@ -1,4 +1,4 @@
-using ObjectOrientedPractics.Model.Enums;
+﻿using ObjectOrientedPractics.Model.Enums;
 using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Services;
@@ -6,11 +6,17 @@ using ObjectOrientedPractics.Services;
 namespace ObjectOrientedPractics.View.Tabs;
 
 /// <summary>
-/// Предоставляет пользовательский интерфейс для управления списком товаров.
+/// Предоставляет пользовательский интерфейс для управления списком товаров с поиском и сортировкой.
 /// </summary>
 public partial class ItemsTab : UserControl
 {
+    private const string SortByNameOption = "Name";
+    private const string SortByCostAscOption = "Cost (Ascending)";
+    private const string SortByCostDescOption = "Cost (Descending)";
+
     private List<Item> _items = new List<Item>();
+    private List<Item> _displayedItems = new List<Item>();
+    private bool _isUpdatingListBox;
 
     /// <summary>
     /// Возвращает и задает список товаров вкладки.
@@ -26,7 +32,7 @@ public partial class ItemsTab : UserControl
         {
             ValueValidator.AssertValueNotNull(value, nameof(Items));
             _items = value;
-            UpdateListBox();
+            UpdateDisplayedItems();
         }
     }
 
@@ -43,30 +49,44 @@ public partial class ItemsTab : UserControl
         {
             CategoryComboBox.Items.Add(category);
         }
+
+        OrderByComboBox.Items.AddRange(new object[]
+        {
+            SortByNameOption,
+            SortByCostAscOption,
+            SortByCostDescOption
+        });
+        OrderByComboBox.SelectedIndex = 0;
     }
 
     private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (ItemsListBox.SelectedIndex == -1)
-        {
-            IdTextBox.Text = string.Empty;
-            CostTextBox.Text = string.Empty;
-            NameTextBox.Text = string.Empty;
-            InfoTextBox.Text = string.Empty;
-            CategoryComboBox.SelectedIndex = -1;
-            return;
-        }
-
-        if (ItemsListBox.SelectedItem is not Item selectedItem)
+        if (_isUpdatingListBox)
         {
             return;
         }
 
+        if (ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedIndex >= _displayedItems.Count)
+        {
+            ClearItemFields();
+            return;
+        }
+
+        Item selectedItem = _displayedItems[ItemsListBox.SelectedIndex];
         IdTextBox.Text = selectedItem.Id.ToString();
         CostTextBox.Text = selectedItem.Cost.ToString();
         NameTextBox.Text = selectedItem.Name;
         InfoTextBox.Text = selectedItem.Info;
         CategoryComboBox.SelectedItem = selectedItem.Category;
+    }
+
+    private void ClearItemFields()
+    {
+        IdTextBox.Text = string.Empty;
+        CostTextBox.Text = string.Empty;
+        NameTextBox.Text = string.Empty;
+        InfoTextBox.Text = string.Empty;
+        CategoryComboBox.SelectedIndex = -1;
     }
 
     private void AddButton_Click(object sender, EventArgs e)
@@ -78,29 +98,38 @@ public partial class ItemsTab : UserControl
         newItem.Category = Category.Electronics;
 
         _items.Add(newItem);
-        ItemsListBox.Items.Add(newItem);
-        ItemsListBox.SelectedItem = newItem;
+        UpdateDisplayedItems(newItem);
     }
 
     private void RemoveButton_Click(object sender, EventArgs e)
     {
-        if (ItemsListBox.SelectedIndex == -1)
+        if (ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedIndex >= _displayedItems.Count)
         {
             return;
         }
 
-        int selectedIndex = ItemsListBox.SelectedIndex;
-        _items.RemoveAt(selectedIndex);
-        ItemsListBox.Items.RemoveAt(selectedIndex);
-
-        if (ItemsListBox.Items.Count > 0)
+        int displayIndex = ItemsListBox.SelectedIndex;
+        Item itemToRemove = _displayedItems[displayIndex];
+        int sourceIndex = _items.IndexOf(itemToRemove);
+        if (sourceIndex >= 0)
         {
-            if (selectedIndex >= ItemsListBox.Items.Count)
+            _items.RemoveAt(sourceIndex);
+        }
+
+        UpdateDisplayedItems();
+
+        if (_displayedItems.Count > 0)
+        {
+            if (displayIndex >= _displayedItems.Count)
             {
-                selectedIndex = ItemsListBox.Items.Count - 1;
+                displayIndex = _displayedItems.Count - 1;
             }
 
-            ItemsListBox.SelectedIndex = selectedIndex;
+            ItemsListBox.SelectedIndex = displayIndex;
+        }
+        else
+        {
+            ClearItemFields();
         }
     }
 
@@ -108,17 +137,17 @@ public partial class ItemsTab : UserControl
     {
         Item randomItem = ItemFactory.GenerateItem();
         _items.Add(randomItem);
-        ItemsListBox.Items.Add(randomItem);
-        ItemsListBox.SelectedItem = randomItem;
+        UpdateDisplayedItems(randomItem);
     }
 
     private void CostTextBox_TextChanged(object sender, EventArgs e)
     {
-        if (ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedItem is not Item selectedItem)
+        if (_isUpdatingListBox || ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedIndex >= _displayedItems.Count)
         {
             return;
         }
 
+        Item selectedItem = _displayedItems[ItemsListBox.SelectedIndex];
         try
         {
             selectedItem.Cost = double.Parse(CostTextBox.Text);
@@ -132,33 +161,38 @@ public partial class ItemsTab : UserControl
 
     private void NameTextBox_TextChanged(object sender, EventArgs e)
     {
-        if (ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedItem is not Item selectedItem)
+        if (_isUpdatingListBox || ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedIndex >= _displayedItems.Count)
         {
             return;
         }
 
+        Item selectedItem = _displayedItems[ItemsListBox.SelectedIndex];
         try
         {
             selectedItem.Name = NameTextBox.Text;
             NameTextBox.BackColor = Color.White;
             int selectionStart = NameTextBox.SelectionStart;
             int index = ItemsListBox.SelectedIndex;
+            _isUpdatingListBox = true;
             ItemsListBox.Items[index] = selectedItem;
+            _isUpdatingListBox = false;
             NameTextBox.SelectionStart = selectionStart;
         }
         catch (Exception)
         {
+            _isUpdatingListBox = false;
             NameTextBox.BackColor = Color.Red;
         }
     }
 
     private void InfoTextBox_TextChanged(object sender, EventArgs e)
     {
-        if (ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedItem is not Item selectedItem)
+        if (_isUpdatingListBox || ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedIndex >= _displayedItems.Count)
         {
             return;
         }
 
+        Item selectedItem = _displayedItems[ItemsListBox.SelectedIndex];
         try
         {
             selectedItem.Info = InfoTextBox.Text;
@@ -172,24 +206,81 @@ public partial class ItemsTab : UserControl
 
     private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedItem is not Item selectedItem)
+        if (_isUpdatingListBox || ItemsListBox.SelectedIndex == -1 || ItemsListBox.SelectedIndex >= _displayedItems.Count)
         {
             return;
         }
 
+        Item selectedItem = _displayedItems[ItemsListBox.SelectedIndex];
         if (CategoryComboBox.SelectedItem is Category selectedCategory)
         {
             selectedItem.Category = selectedCategory;
         }
     }
 
-    private void UpdateListBox()
+    private void FindTextBox_TextChanged(object sender, EventArgs e)
     {
-        ItemsListBox.Items.Clear();
+        UpdateDisplayedItems();
+    }
 
-        foreach (var item in _items)
+    private void OrderByComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        UpdateDisplayedItems();
+    }
+
+    private void UpdateDisplayedItems(Item? itemToSelect = null)
+    {
+        Item? currentSelected = itemToSelect;
+        if (currentSelected == null && ItemsListBox.SelectedIndex >= 0 && ItemsListBox.SelectedIndex < _displayedItems.Count)
         {
-            ItemsListBox.Items.Add(item);
+            currentSelected = _displayedItems[ItemsListBox.SelectedIndex];
+        }
+
+        string query = FindTextBox?.Text.Trim() ?? string.Empty;
+        List<Item> filtered = string.IsNullOrEmpty(query)
+            ? new List<Item>(_items)
+            : DataTools.Filter(_items, item => item.Name.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+        Func<Item, Item, bool> comparer = OrderByComboBox?.SelectedItem?.ToString() switch
+        {
+            SortByCostAscOption => DataTools.CompareItemsByCostAscending,
+            SortByCostDescOption => DataTools.CompareItemsByCostDescending,
+            _ => DataTools.CompareItemsByName
+        };
+
+        _displayedItems = DataTools.Sort(filtered, comparer);
+
+        _isUpdatingListBox = true;
+        try
+        {
+            ItemsListBox.Items.Clear();
+            foreach (var item in _displayedItems)
+            {
+                ItemsListBox.Items.Add(item);
+            }
+
+            if (currentSelected != null)
+            {
+                int newIndex = _displayedItems.IndexOf(currentSelected);
+                if (newIndex >= 0)
+                {
+                    ItemsListBox.SelectedIndex = newIndex;
+                }
+                else
+                {
+                    ItemsListBox.SelectedIndex = -1;
+                    ClearItemFields();
+                }
+            }
+        }
+        finally
+        {
+            _isUpdatingListBox = false;
+        }
+
+        if (itemToSelect != null && ItemsListBox.SelectedIndex >= 0)
+        {
+            ItemsListBox_SelectedIndexChanged(this, EventArgs.Empty);
         }
     }
 }

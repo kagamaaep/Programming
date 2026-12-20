@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Discounts;
 using ObjectOrientedPractics.Model.Orders;
@@ -8,12 +8,18 @@ using ObjectOrientedPractics.View.Forms;
 namespace ObjectOrientedPractics.View.Tabs;
 
 /// <summary>
-/// Предоставляет пользовательский интерфейс для управления списком покупателей и их скидками.
+/// Предоставляет пользовательский интерфейс для управления списком покупателей, их скидками, поиском и сортировкой.
 /// </summary>
 public partial class CustomersTab : UserControl
 {
+    private const string SortByNameAscOption = "Name (Ascending)";
+    private const string SortByNameDescOption = "Name (Descending)";
+    private const string SortByIdOption = "ID";
+
     private List<Customer> _customers = new List<Customer>();
+    private List<Customer> _displayedCustomers = new List<Customer>();
     private bool _isUpdatingBirthday;
+    private bool _isUpdatingListBox;
 
     /// <summary>
     /// Возвращает и задает список покупателей вкладки.
@@ -29,7 +35,7 @@ public partial class CustomersTab : UserControl
         {
             ValueValidator.AssertValueNotNull(value, nameof(Customers));
             _customers = value;
-            UpdateListBox();
+            UpdateDisplayedCustomers();
         }
     }
 
@@ -47,29 +53,30 @@ public partial class CustomersTab : UserControl
         InitializeComponent();
         IdTextBox.ReadOnly = true;
         BirthdayDateTimePicker.Enabled = false;
+        OrderByComboBox.Items.AddRange(new object[]
+        {
+            SortByNameAscOption,
+            SortByNameDescOption,
+            SortByIdOption
+        });
+        OrderByComboBox.SelectedIndex = 0;
         UpdateDiscountsControlsState();
     }
 
     private void CustomersListBox_SelectedIndexChanged(object sender, EventArgs e)
     {
-        if (CustomersListBox.SelectedIndex == -1)
-        {
-            IdTextBox.Text = string.Empty;
-            FullNameTextBox.Text = string.Empty;
-            IsPriorityCheckBox.Checked = false;
-            IsPriorityCheckBox.Enabled = false;
-            BirthdayDateTimePicker.Enabled = false;
-            addressControl1.Address = new Address();
-            DiscountsListBox.Items.Clear();
-            UpdateDiscountsControlsState();
-            return;
-        }
-
-        if (CustomersListBox.SelectedItem is not Customer selectedCustomer)
+        if (_isUpdatingListBox)
         {
             return;
         }
 
+        if (CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
+        {
+            ClearCustomerFields();
+            return;
+        }
+
+        Customer selectedCustomer = _displayedCustomers[CustomersListBox.SelectedIndex];
         IdTextBox.Text = selectedCustomer.Id.ToString();
         FullNameTextBox.Text = selectedCustomer.FullName;
         IsPriorityCheckBox.Enabled = true;
@@ -85,60 +92,82 @@ public partial class CustomersTab : UserControl
         UpdateDiscountsListBox(selectedCustomer);
     }
 
+    private void ClearCustomerFields()
+    {
+        IdTextBox.Text = string.Empty;
+        FullNameTextBox.Text = string.Empty;
+        IsPriorityCheckBox.Checked = false;
+        IsPriorityCheckBox.Enabled = false;
+        BirthdayDateTimePicker.Enabled = false;
+        addressControl1.Address = new Address();
+        DiscountsListBox.Items.Clear();
+        UpdateDiscountsControlsState();
+    }
+
     private void AddButton_Click(object sender, EventArgs e)
     {
         Customer newCustomer = new Customer();
         newCustomer.FullName = $"Покупатель {newCustomer.Id}";
         newCustomer.Address = new Address();
         _customers.Add(newCustomer);
-        CustomersListBox.Items.Add(newCustomer);
-        CustomersListBox.SelectedItem = newCustomer;
+        UpdateDisplayedCustomers(newCustomer);
     }
 
     private void RemoveButton_Click(object sender, EventArgs e)
     {
-        if (CustomersListBox.SelectedIndex == -1)
+        if (CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
         {
             return;
         }
 
-        int selectedIndex = CustomersListBox.SelectedIndex;
-        _customers.RemoveAt(selectedIndex);
-        CustomersListBox.Items.RemoveAt(selectedIndex);
-
-        if (CustomersListBox.Items.Count > 0)
+        int displayIndex = CustomersListBox.SelectedIndex;
+        Customer customerToRemove = _displayedCustomers[displayIndex];
+        int sourceIndex = _customers.IndexOf(customerToRemove);
+        if (sourceIndex >= 0)
         {
-            if (selectedIndex >= CustomersListBox.Items.Count)
+            _customers.RemoveAt(sourceIndex);
+        }
+
+        UpdateDisplayedCustomers();
+
+        if (_displayedCustomers.Count > 0)
+        {
+            if (displayIndex >= _displayedCustomers.Count)
             {
-                selectedIndex = CustomersListBox.Items.Count - 1;
+                displayIndex = _displayedCustomers.Count - 1;
             }
 
-            CustomersListBox.SelectedIndex = selectedIndex;
+            CustomersListBox.SelectedIndex = displayIndex;
+        }
+        else
+        {
+            ClearCustomerFields();
         }
     }
 
     private void FullNameTextBox_TextChanged(object sender, EventArgs e)
     {
-        if (CustomersListBox.SelectedIndex == -1)
+        if (_isUpdatingListBox || CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
         {
             return;
         }
 
-        if (CustomersListBox.SelectedItem is Customer selectedItem)
+        Customer selectedCustomer = _displayedCustomers[CustomersListBox.SelectedIndex];
+        try
         {
-            try
-            {
-                selectedItem.FullName = FullNameTextBox.Text;
-                FullNameTextBox.BackColor = Color.White;
-                int selectionStart = FullNameTextBox.SelectionStart;
-                int index = CustomersListBox.SelectedIndex;
-                CustomersListBox.Items[index] = selectedItem;
-                FullNameTextBox.SelectionStart = selectionStart;
-            }
-            catch (Exception)
-            {
-                FullNameTextBox.BackColor = Color.Red;
-            }
+            selectedCustomer.FullName = FullNameTextBox.Text;
+            FullNameTextBox.BackColor = Color.White;
+            int selectionStart = FullNameTextBox.SelectionStart;
+            int index = CustomersListBox.SelectedIndex;
+            _isUpdatingListBox = true;
+            CustomersListBox.Items[index] = selectedCustomer;
+            _isUpdatingListBox = false;
+            FullNameTextBox.SelectionStart = selectionStart;
+        }
+        catch (Exception)
+        {
+            _isUpdatingListBox = false;
+            FullNameTextBox.BackColor = Color.Red;
         }
     }
 
@@ -146,38 +175,27 @@ public partial class CustomersTab : UserControl
     {
         Customer randomCustomer = CustomerFactory.GenerateCustomer();
         _customers.Add(randomCustomer);
-        CustomersListBox.Items.Add(randomCustomer);
-        CustomersListBox.SelectedItem = randomCustomer;
-    }
-
-    private void GenerateOrderButton_Click(object sender, EventArgs e)
-    {
-        if (CustomersListBox.SelectedItem is not Customer selectedCustomer)
-        {
-            return;
-        }
-
-        Order randomOrder = CustomerFactory.GenerateOrder(selectedCustomer, Items);
-        selectedCustomer.Orders.Add(randomOrder);
+        UpdateDisplayedCustomers(randomCustomer);
     }
 
     private void IsPriorityCheckBox_CheckedChanged(object sender, EventArgs e)
     {
-        if (CustomersListBox.SelectedItem is not Customer selectedCustomer)
+        if (_isUpdatingListBox || CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
         {
             return;
         }
 
-        selectedCustomer.IsPriority = IsPriorityCheckBox.Checked;
+        _displayedCustomers[CustomersListBox.SelectedIndex].IsPriority = IsPriorityCheckBox.Checked;
     }
 
     private void AddDiscountButton_Click(object sender, EventArgs e)
     {
-        if (CustomersListBox.SelectedItem is not Customer selectedCustomer)
+        if (CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
         {
             return;
         }
 
+        Customer selectedCustomer = _displayedCustomers[CustomersListBox.SelectedIndex];
         using var addDiscountForm = new AddDiscountForm();
         if (addDiscountForm.ShowDialog(FindForm()) == DialogResult.OK)
         {
@@ -190,18 +208,18 @@ public partial class CustomersTab : UserControl
 
     private void RemoveDiscountButton_Click(object sender, EventArgs e)
     {
-        if (CustomersListBox.SelectedItem is not Customer selectedCustomer)
+        if (CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
         {
             return;
         }
 
+        Customer selectedCustomer = _displayedCustomers[CustomersListBox.SelectedIndex];
         int selectedIndex = DiscountsListBox.SelectedIndex;
         if (selectedIndex < 0 || selectedIndex >= selectedCustomer.Discounts.Count)
         {
             return;
         }
 
-        // Накопительная скидка обязательна для каждого покупателя и не может быть удалена.
         if (selectedCustomer.Discounts[selectedIndex] is PointsDiscount or BirthdayDiscount)
         {
             return;
@@ -230,7 +248,6 @@ public partial class CustomersTab : UserControl
             customer.Discounts = new List<IDiscount> { new PointsDiscount() };
         }
 
-        // Гарантируем, что накопительная скидка всегда идет первой.
         var pointsDiscount = customer.Discounts.FirstOrDefault(d => d is PointsDiscount);
         if (pointsDiscount == null)
         {
@@ -243,7 +260,6 @@ public partial class CustomersTab : UserControl
             customer.Discounts.Insert(0, pointsDiscount);
         }
 
-        // Гарантируем, что скидка по дню рождения всегда присутствует и синхронизирована с датой рождения.
         var birthdayDiscount = customer.Discounts.OfType<BirthdayDiscount>().FirstOrDefault();
         if (birthdayDiscount == null)
         {
@@ -265,7 +281,9 @@ public partial class CustomersTab : UserControl
 
     private void UpdateDiscountsControlsState()
     {
-        var selectedCustomer = CustomersListBox.SelectedItem as Customer;
+        Customer? selectedCustomer = CustomersListBox.SelectedIndex >= 0 && CustomersListBox.SelectedIndex < _displayedCustomers.Count
+            ? _displayedCustomers[CustomersListBox.SelectedIndex]
+            : null;
         bool hasCustomer = selectedCustomer != null;
         AddDiscountButton.Enabled = hasCustomer;
 
@@ -280,25 +298,83 @@ public partial class CustomersTab : UserControl
         RemoveDiscountButton.Enabled = canRemove;
     }
 
-
     private void BirthdayDateTimePicker_ValueChanged(object sender, EventArgs e)
     {
-        if (_isUpdatingBirthday || CustomersListBox.SelectedItem is not Customer selectedCustomer)
+        if (_isUpdatingBirthday || _isUpdatingListBox || CustomersListBox.SelectedIndex == -1 || CustomersListBox.SelectedIndex >= _displayedCustomers.Count)
         {
             return;
         }
 
+        Customer selectedCustomer = _displayedCustomers[CustomersListBox.SelectedIndex];
         selectedCustomer.Birthday = BirthdayDateTimePicker.Value.Date;
         UpdateDiscountsListBox(selectedCustomer);
     }
 
-    private void UpdateListBox()
+    private void FindTextBox_TextChanged(object sender, EventArgs e)
     {
-        CustomersListBox.Items.Clear();
+        UpdateDisplayedCustomers();
+    }
 
-        foreach (var item in _customers)
+    private void OrderByComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        UpdateDisplayedCustomers();
+    }
+
+    private void UpdateDisplayedCustomers(Customer? customerToSelect = null)
+    {
+        Customer? currentSelected = customerToSelect;
+        if (currentSelected == null && CustomersListBox.SelectedIndex >= 0 && CustomersListBox.SelectedIndex < _displayedCustomers.Count)
         {
-            CustomersListBox.Items.Add(item);
+            currentSelected = _displayedCustomers[CustomersListBox.SelectedIndex];
+        }
+
+        string query = FindTextBox?.Text.Trim() ?? string.Empty;
+        List<Customer> filtered = string.IsNullOrEmpty(query)
+            ? new List<Customer>(_customers)
+            : DataTools.Filter(_customers, customer =>
+                customer.FullName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+                customer.Id.ToString().Contains(query, StringComparison.OrdinalIgnoreCase));
+
+        Func<Customer, Customer, bool> comparer = OrderByComboBox?.SelectedItem?.ToString() switch
+        {
+            SortByNameDescOption => DataTools.CompareCustomersByNameDescending,
+            SortByIdOption => DataTools.CompareCustomersById,
+            _ => DataTools.CompareCustomersByNameAscending
+        };
+
+        _displayedCustomers = DataTools.Sort(filtered, comparer);
+
+        _isUpdatingListBox = true;
+        try
+        {
+            CustomersListBox.Items.Clear();
+            foreach (var customer in _displayedCustomers)
+            {
+                CustomersListBox.Items.Add(customer);
+            }
+
+            if (currentSelected != null)
+            {
+                int newIndex = _displayedCustomers.IndexOf(currentSelected);
+                if (newIndex >= 0)
+                {
+                    CustomersListBox.SelectedIndex = newIndex;
+                }
+                else
+                {
+                    CustomersListBox.SelectedIndex = -1;
+                    ClearCustomerFields();
+                }
+            }
+        }
+        finally
+        {
+            _isUpdatingListBox = false;
+        }
+
+        if (customerToSelect != null && CustomersListBox.SelectedIndex >= 0)
+        {
+            CustomersListBox_SelectedIndexChanged(this, EventArgs.Empty);
         }
     }
 }

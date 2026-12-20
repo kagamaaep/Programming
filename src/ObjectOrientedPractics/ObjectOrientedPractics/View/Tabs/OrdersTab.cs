@@ -1,6 +1,7 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Orders;
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -17,6 +18,7 @@ public partial class OrdersTab : UserControl
 
     private string? _sortColumnName;
     private bool _sortAscending = true;
+    private bool _isUpdatingSortComboBox;
 
     /// <summary>
     /// Возвращает и задает список покупателей магазина.
@@ -36,6 +38,22 @@ public partial class OrdersTab : UserControl
     {
         InitializeComponent();
         orderControl1.StatusChanged += OrderControl1_StatusChanged;
+
+        OrderByComboBox.Items.AddRange(new object[]
+        {
+            "Default",
+            "Id (Ascending)",
+            "Id (Descending)",
+            "Date (Newest)",
+            "Date (Oldest)",
+            "Customer (A-Z)",
+            "Amount (Ascending)",
+            "Amount (Descending)",
+            "Total (Ascending)",
+            "Total (Descending)",
+            "Status"
+        });
+        OrderByComboBox.SelectedIndex = 0;
     }
 
     /// <summary>
@@ -70,47 +88,80 @@ public partial class OrdersTab : UserControl
     }
 
     /// <summary>
-    /// Применяет фильтрацию по приоритету, строке поиска и текущую сортировку к списку заказов.
+    /// Применяет фильтрацию и сортировку к списку заказов через обобщённые методы <see cref="DataTools"/>.
     /// </summary>
     private void ApplyFilterAndSort()
     {
         string query = FindTextBox.Text.Trim();
-        IEnumerable<OrderRowEntry> result = _allEntries;
+        List<OrderRowEntry> result = new List<OrderRowEntry>(_allEntries);
 
         if (ShowOnlyPriorityCheckBox.Checked)
         {
-            result = result.Where(entry => entry.Order is PriorityOrder);
+            result = DataTools.Filter(result, entry => entry.Order is PriorityOrder);
         }
 
         if (!string.IsNullOrEmpty(query))
         {
-            result = result.Where(entry =>
-                entry.Customer.FullName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                entry.Order.Status.ToString().Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                FormatAddress(entry.Order.Address).Contains(query, StringComparison.OrdinalIgnoreCase));
+            // Единый предикат гарантирует, что каждый подходящий заказ попадёт в результат ровно один раз.
+            result = DataTools.Filter(result, entry => MatchesQuery(entry, query));
         }
 
-        if (_sortColumnName == nameof(IdColumn))
-        {
-            result = _sortAscending
-                ? result.OrderBy(e => e.Order.Id)
-                : result.OrderByDescending(e => e.Order.Id);
-        }
-        else if (_sortColumnName == nameof(AmountColumn))
-        {
-            result = _sortAscending
-                ? result.OrderBy(e => e.Order.Amount)
-                : result.OrderByDescending(e => e.Order.Amount);
-        }
-        else if (_sortColumnName == nameof(TotalColumn))
-        {
-            result = _sortAscending
-                ? result.OrderBy(e => e.Order.Total)
-                : result.OrderByDescending(e => e.Order.Total);
-        }
+        Func<OrderRowEntry, OrderRowEntry, bool>? comparer = GetComparer();
 
-        _displayedEntries = result.ToList();
+        _displayedEntries = comparer != null
+            ? DataTools.Sort(result, comparer)
+            : result;
+
         RenderTable();
+    }
+
+    private Func<OrderRowEntry, OrderRowEntry, bool>? GetComparer()
+    {
+        if (!string.IsNullOrEmpty(_sortColumnName))
+        {
+            return _sortColumnName switch
+            {
+                nameof(IdColumn) => (a, b) => _sortAscending ? a.Order.Id < b.Order.Id : a.Order.Id > b.Order.Id,
+                nameof(AmountColumn) => (a, b) => _sortAscending ? a.Order.Amount < b.Order.Amount : a.Order.Amount > b.Order.Amount,
+                nameof(TotalColumn) => (a, b) => _sortAscending ? a.Order.Total < b.Order.Total : a.Order.Total > b.Order.Total,
+                _ => null
+            };
+        }
+
+        return OrderByComboBox.SelectedIndex switch
+        {
+            1 => (a, b) => a.Order.Id < b.Order.Id,
+            2 => (a, b) => a.Order.Id > b.Order.Id,
+            3 => (a, b) => CompareDates(a.Order.Date.ToString(), b.Order.Date.ToString()) > 0,
+            4 => (a, b) => CompareDates(a.Order.Date.ToString(), b.Order.Date.ToString()) < 0,
+            5 => (a, b) => string.Compare(a.Customer.FullName, b.Customer.FullName, StringComparison.OrdinalIgnoreCase) < 0,
+            6 => (a, b) => a.Order.Amount < b.Order.Amount,
+            7 => (a, b) => a.Order.Amount > b.Order.Amount,
+            8 => (a, b) => a.Order.Total < b.Order.Total,
+            9 => (a, b) => a.Order.Total > b.Order.Total,
+            10 => (a, b) => string.Compare(a.Order.Status.ToString(), b.Order.Status.ToString(), StringComparison.OrdinalIgnoreCase) < 0,
+            _ => null
+        };
+    }
+
+    private static int CompareDates(string? first, string? second)
+    {
+        if (DateTime.TryParse(first, out var d1) && DateTime.TryParse(second, out var d2))
+        {
+            return d1.CompareTo(d2);
+        }
+
+        return string.Compare(first, second, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool MatchesQuery(OrderRowEntry entry, string query)
+    {
+        return entry.Order.Id.ToString().Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Customer.FullName.Contains(query, StringComparison.OrdinalIgnoreCase)
+            || FormatAddress(entry.Order.Address).Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Order.Status.ToString().Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Order.Amount.ToString("F2").Contains(query, StringComparison.OrdinalIgnoreCase)
+            || entry.Order.Total.ToString("F2").Contains(query, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -188,6 +239,17 @@ public partial class OrdersTab : UserControl
         ApplyFilterAndSort();
     }
 
+    private void OrderByComboBox_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        if (_isUpdatingSortComboBox)
+        {
+            return;
+        }
+
+        _sortColumnName = null;
+        ApplyFilterAndSort();
+    }
+
     private void OrdersDataGridView_ColumnHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
     {
         string columnName = OrdersDataGridView.Columns[e.ColumnIndex].Name;
@@ -208,6 +270,10 @@ public partial class OrdersTab : UserControl
             _sortColumnName = columnName;
             _sortAscending = true;
         }
+
+        _isUpdatingSortComboBox = true;
+        OrderByComboBox.SelectedIndex = 0;
+        _isUpdatingSortComboBox = false;
 
         ApplyFilterAndSort();
     }

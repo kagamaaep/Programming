@@ -33,6 +33,10 @@ partial class ItemsTab
     {
         tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
         panel1 = new System.Windows.Forms.Panel();
+        OrderByComboBox = new System.Windows.Forms.ComboBox();
+        OrderByLabel = new System.Windows.Forms.Label();
+        FindTextBox = new System.Windows.Forms.TextBox();
+        FindLabel = new System.Windows.Forms.Label();
         ButtonsLayoutPanel = new System.Windows.Forms.TableLayoutPanel();
         AddButton = new System.Windows.Forms.Button();
         RemoveButton = new System.Windows.Forms.Button();
@@ -76,6 +80,10 @@ partial class ItemsTab
         // panel1
         // 
         panel1.BackColor = System.Drawing.Color.WhiteSmoke;
+        panel1.Controls.Add(OrderByComboBox);
+        panel1.Controls.Add(OrderByLabel);
+        panel1.Controls.Add(FindTextBox);
+        panel1.Controls.Add(FindLabel);
         panel1.Controls.Add(ButtonsLayoutPanel);
         panel1.Controls.Add(ItemsListBox);
         panel1.Controls.Add(ItemsLabel);
@@ -84,6 +92,45 @@ partial class ItemsTab
         panel1.Name = "panel1";
         panel1.Size = new System.Drawing.Size(222, 428);
         panel1.TabIndex = 0;
+        // 
+        // FindLabel
+        // 
+        FindLabel.Location = new System.Drawing.Point(4, 24);
+        FindLabel.Name = "FindLabel";
+        FindLabel.Size = new System.Drawing.Size(36, 23);
+        FindLabel.TabIndex = 3;
+        FindLabel.Text = "Find:";
+        FindLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // FindTextBox
+        // 
+        FindTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        FindTextBox.Location = new System.Drawing.Point(44, 24);
+        FindTextBox.Name = "FindTextBox";
+        FindTextBox.Size = new System.Drawing.Size(174, 23);
+        FindTextBox.TabIndex = 4;
+        FindTextBox.TextChanged += FindTextBox_TextChanged;
+        // 
+        // OrderByLabel
+        // 
+        OrderByLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
+        OrderByLabel.Location = new System.Drawing.Point(4, 353);
+        OrderByLabel.Name = "OrderByLabel";
+        OrderByLabel.Size = new System.Drawing.Size(58, 23);
+        OrderByLabel.TabIndex = 5;
+        OrderByLabel.Text = "Order by:";
+        OrderByLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        // 
+        // OrderByComboBox
+        // 
+        OrderByComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
+        OrderByComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        OrderByComboBox.FormattingEnabled = true;
+        OrderByComboBox.Location = new System.Drawing.Point(64, 353);
+        OrderByComboBox.Name = "OrderByComboBox";
+        OrderByComboBox.Size = new System.Drawing.Size(154, 23);
+        OrderByComboBox.TabIndex = 6;
+        OrderByComboBox.SelectedIndexChanged += OrderByComboBox_SelectedIndexChanged;
         // 
         // ButtonsLayoutPanel
         // 
@@ -141,9 +188,9 @@ partial class ItemsTab
         ItemsListBox.BackColor = System.Drawing.Color.White;
         ItemsListBox.FormattingEnabled = true;
         ItemsListBox.IntegralHeight = false;
-        ItemsListBox.Location = new System.Drawing.Point(3, 20);
+        ItemsListBox.Location = new System.Drawing.Point(3, 52);
         ItemsListBox.Name = "ItemsListBox";
-        ItemsListBox.Size = new System.Drawing.Size(219, 357);
+        ItemsListBox.Size = new System.Drawing.Size(219, 295);
         ItemsListBox.TabIndex = 1;
         ItemsListBox.SelectedIndexChanged += ItemsListBox_SelectedIndexChanged;
         // 
@@ -152,7 +199,7 @@ partial class ItemsTab
         ItemsLabel.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)204));
         ItemsLabel.Location = new System.Drawing.Point(4, 4);
         ItemsLabel.Name = "ItemsLabel";
-        ItemsLabel.Size = new System.Drawing.Size(100, 21);
+        ItemsLabel.Size = new System.Drawing.Size(100, 19);
         ItemsLabel.TabIndex = 0;
         ItemsLabel.Text = "Items";
         // 
@@ -287,45 +334,36 @@ partial class ItemsTab
         Size = new System.Drawing.Size(572, 434);
         tableLayoutPanel1.ResumeLayout(false);
         panel1.ResumeLayout(false);
+        panel1.PerformLayout();
         ButtonsLayoutPanel.ResumeLayout(false);
         panel2.ResumeLayout(false);
         panel2.PerformLayout();
         ResumeLayout(false);
     }
 
+    private System.Windows.Forms.ComboBox OrderByComboBox;
+    private System.Windows.Forms.Label OrderByLabel;
+    private System.Windows.Forms.TextBox FindTextBox;
+    private System.Windows.Forms.Label FindLabel;
     private System.Windows.Forms.ComboBox CategoryComboBox;
-
     private System.Windows.Forms.Label label1;
-
     private System.Windows.Forms.Button GenerateButton;
-
     private System.Windows.Forms.TextBox InfoTextBox;
-
     private System.Windows.Forms.TextBox NameTextBox;
-
     private System.Windows.Forms.Button AddButton;
     private System.Windows.Forms.Button RemoveButton;
-
     private System.Windows.Forms.Label InfoLabel;
-
     private System.Windows.Forms.ListBox ItemsListBox;
     private System.Windows.Forms.TableLayoutPanel ButtonsLayoutPanel;
-
     private System.Windows.Forms.Label CostLabel;
     private System.Windows.Forms.TextBox CostTextBox;
     private System.Windows.Forms.Label NameLabel;
-
     private System.Windows.Forms.Label IdLabel;
-
     private System.Windows.Forms.Label label2;
     private System.Windows.Forms.TextBox IdTextBox;
-
     private System.Windows.Forms.Label ItemsLabel;
-
     private System.Windows.Forms.Panel panel2;
-
     private System.Windows.Forms.Panel panel1;
-
     private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
 
     #endregion
