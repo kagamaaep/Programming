@@ -34,11 +34,6 @@ public partial class MainForm : Form
         cartsTab1.Customers = _store.Customers;
         ordersTab1.Customers = _store.Customers;
 
-        var priorityTabPage = new TabPage("Priority Orders");
-        var priorityOrdersTab = new PriorityOrdersTab { Dock = DockStyle.Fill };
-        priorityTabPage.Controls.Add(priorityOrdersTab);
-        tabControl1.TabPages.Add(priorityTabPage);
-
         _itemsTab.ItemsChanged += ItemsTab_ItemsChanged;
         _store.Items.CollectionChanged += (s, e) =>
             System.Diagnostics.Debug.WriteLine($"Store.Items changed: {e.Action}");
