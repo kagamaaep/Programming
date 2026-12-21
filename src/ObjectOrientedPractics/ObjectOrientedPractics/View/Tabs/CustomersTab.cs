@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Discounts;
@@ -9,7 +9,7 @@ using ObjectOrientedPractics.View.Forms;
 namespace ObjectOrientedPractics.View.Tabs;
 
 /// <summary>
-/// Предоставляет пользовательский интерфейс для управления списком покупателей, их скидками, поиском и сортировкой.
+/// Предоставляет пользовательский интерфейс для управления списком покупателей, их скидками и сортировкой.
 /// </summary>
 public partial class CustomersTab : UserControl
 {
@@ -311,11 +311,6 @@ public partial class CustomersTab : UserControl
         UpdateDiscountsListBox(selectedCustomer);
     }
 
-    private void FindTextBox_TextChanged(object sender, EventArgs e)
-    {
-        UpdateDisplayedCustomers();
-    }
-
     private void OrderByComboBox_SelectedIndexChanged(object sender, EventArgs e)
     {
         UpdateDisplayedCustomers();
@@ -329,12 +324,7 @@ public partial class CustomersTab : UserControl
             currentSelected = _displayedCustomers[CustomersListBox.SelectedIndex];
         }
 
-        string query = FindTextBox?.Text.Trim() ?? string.Empty;
-        List<Customer> filtered = string.IsNullOrEmpty(query)
-            ? new List<Customer>(_customers)
-            : DataTools.Filter(_customers.ToList(), customer =>
-                customer.FullName.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                customer.Id.ToString().Contains(query, StringComparison.OrdinalIgnoreCase));
+        List<Customer> customersList = new List<Customer>(_customers);
 
         Func<Customer, Customer, bool> comparer = OrderByComboBox?.SelectedItem?.ToString() switch
         {
@@ -343,7 +333,7 @@ public partial class CustomersTab : UserControl
             _ => DataTools.CompareCustomersByNameAscending
         };
 
-        _displayedCustomers = DataTools.Sort(filtered, comparer);
+        _displayedCustomers = DataTools.Sort(customersList, comparer);
 
         _isUpdatingListBox = true;
         try

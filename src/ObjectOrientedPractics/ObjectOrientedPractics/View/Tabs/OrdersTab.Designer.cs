@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 
 namespace ObjectOrientedPractics.View.Tabs;
 
@@ -25,8 +25,6 @@ partial class OrdersTab
         OrderByComboBox = new System.Windows.Forms.ComboBox();
         OrderByLabel = new System.Windows.Forms.Label();
         ShowOnlyPriorityCheckBox = new System.Windows.Forms.CheckBox();
-        FindTextBox = new System.Windows.Forms.TextBox();
-        FindLabel = new System.Windows.Forms.Label();
         OrdersDataGridView = new System.Windows.Forms.DataGridView();
         PriorityColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
         IdColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -65,8 +63,6 @@ partial class OrdersTab
         panel1.Controls.Add(OrderByComboBox);
         panel1.Controls.Add(OrderByLabel);
         panel1.Controls.Add(ShowOnlyPriorityCheckBox);
-        panel1.Controls.Add(FindTextBox);
-        panel1.Controls.Add(FindLabel);
         panel1.Controls.Add(OrdersDataGridView);
         panel1.Controls.Add(OrdersLabel);
         panel1.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -80,7 +76,7 @@ partial class OrdersTab
         OrderByComboBox.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
         OrderByComboBox.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
         OrderByComboBox.FormattingEnabled = true;
-        OrderByComboBox.Location = new System.Drawing.Point(241, 389);
+        OrderByComboBox.Location = new System.Drawing.Point(241, 414);
         OrderByComboBox.Name = "OrderByComboBox";
         OrderByComboBox.Size = new System.Drawing.Size(140, 23);
         OrderByComboBox.TabIndex = 6;
@@ -89,7 +85,7 @@ partial class OrdersTab
         // OrderByLabel
         // 
         OrderByLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right));
-        OrderByLabel.Location = new System.Drawing.Point(180, 389);
+        OrderByLabel.Location = new System.Drawing.Point(180, 414);
         OrderByLabel.Name = "OrderByLabel";
         OrderByLabel.Size = new System.Drawing.Size(60, 23);
         OrderByLabel.TabIndex = 5;
@@ -100,32 +96,13 @@ partial class OrdersTab
         // 
         ShowOnlyPriorityCheckBox.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
         ShowOnlyPriorityCheckBox.AutoSize = true;
-        ShowOnlyPriorityCheckBox.Location = new System.Drawing.Point(3, 392);
+        ShowOnlyPriorityCheckBox.Location = new System.Drawing.Point(3, 417);
         ShowOnlyPriorityCheckBox.Name = "ShowOnlyPriorityCheckBox";
         ShowOnlyPriorityCheckBox.Size = new System.Drawing.Size(172, 19);
         ShowOnlyPriorityCheckBox.TabIndex = 4;
         ShowOnlyPriorityCheckBox.Text = "Show Only Priority Orders";
         ShowOnlyPriorityCheckBox.UseVisualStyleBackColor = true;
         ShowOnlyPriorityCheckBox.CheckedChanged += ShowOnlyPriorityCheckBox_CheckedChanged;
-        // 
-        // FindTextBox
-        // 
-        FindTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right));
-        FindTextBox.Location = new System.Drawing.Point(45, 415);
-        FindTextBox.Name = "FindTextBox";
-        FindTextBox.Size = new System.Drawing.Size(336, 23);
-        FindTextBox.TabIndex = 3;
-        FindTextBox.TextChanged += FindTextBox_TextChanged;
-        // 
-        // FindLabel
-        // 
-        FindLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left));
-        FindLabel.Location = new System.Drawing.Point(3, 415);
-        FindLabel.Name = "FindLabel";
-        FindLabel.Size = new System.Drawing.Size(40, 23);
-        FindLabel.TabIndex = 2;
-        FindLabel.Text = "Find:";
-        FindLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         // 
         // OrdersDataGridView
         // 
@@ -143,7 +120,7 @@ partial class OrdersTab
         OrdersDataGridView.ReadOnly = true;
         OrdersDataGridView.RowHeadersVisible = false;
         OrdersDataGridView.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        OrdersDataGridView.Size = new System.Drawing.Size(378, 358);
+        OrdersDataGridView.Size = new System.Drawing.Size(378, 383);
         OrdersDataGridView.TabIndex = 1;
         OrdersDataGridView.ColumnHeaderMouseClick += OrdersDataGridView_ColumnHeaderMouseClick;
         OrdersDataGridView.SelectionChanged += OrdersDataGridView_SelectionChanged;
@@ -249,8 +226,6 @@ partial class OrdersTab
     private System.Windows.Forms.ComboBox OrderByComboBox;
     private System.Windows.Forms.Label OrderByLabel;
     private System.Windows.Forms.CheckBox ShowOnlyPriorityCheckBox;
-    private System.Windows.Forms.TextBox FindTextBox;
-    private System.Windows.Forms.Label FindLabel;
     private System.Windows.Forms.DataGridView OrdersDataGridView;
     private System.Windows.Forms.DataGridViewTextBoxColumn PriorityColumn;
     private System.Windows.Forms.DataGridViewTextBoxColumn IdColumn;

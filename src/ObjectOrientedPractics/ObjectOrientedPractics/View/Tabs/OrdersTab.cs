@@ -1,4 +1,4 @@
-using System.Collections.ObjectModel;
+﻿using System.Collections.ObjectModel;
 using System.ComponentModel;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Orders;
@@ -7,7 +7,7 @@ using ObjectOrientedPractics.Services;
 namespace ObjectOrientedPractics.View.Tabs;
 
 /// <summary>
-/// Предоставляет пользовательский интерфейс для просмотра, поиска, сортировки и управления заказами.
+/// Предоставляет пользовательский интерфейс для просмотра, сортировки и управления заказами.
 /// </summary>
 public partial class OrdersTab : UserControl
 {
@@ -93,18 +93,11 @@ public partial class OrdersTab : UserControl
     /// </summary>
     private void ApplyFilterAndSort()
     {
-        string query = FindTextBox.Text.Trim();
         List<OrderRowEntry> result = new List<OrderRowEntry>(_allEntries);
 
         if (ShowOnlyPriorityCheckBox.Checked)
         {
             result = DataTools.Filter(result, entry => entry.Order is PriorityOrder);
-        }
-
-        if (!string.IsNullOrEmpty(query))
-        {
-            // Единый предикат гарантирует, что каждый подходящий заказ попадёт в результат ровно один раз.
-            result = DataTools.Filter(result, entry => MatchesQuery(entry, query));
         }
 
         Func<OrderRowEntry, OrderRowEntry, bool>? comparer = GetComparer();
@@ -153,16 +146,6 @@ public partial class OrdersTab : UserControl
         }
 
         return string.Compare(first, second, StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static bool MatchesQuery(OrderRowEntry entry, string query)
-    {
-        return entry.Order.Id.ToString().Contains(query, StringComparison.OrdinalIgnoreCase)
-            || entry.Customer.FullName.Contains(query, StringComparison.OrdinalIgnoreCase)
-            || FormatAddress(entry.Order.Address).Contains(query, StringComparison.OrdinalIgnoreCase)
-            || entry.Order.Status.ToString().Contains(query, StringComparison.OrdinalIgnoreCase)
-            || entry.Order.Amount.ToString("F2").Contains(query, StringComparison.OrdinalIgnoreCase)
-            || entry.Order.Total.ToString("F2").Contains(query, StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>
@@ -228,11 +211,6 @@ public partial class OrdersTab : UserControl
         int rowIndex = OrdersDataGridView.SelectedRows[0].Index;
         OrdersDataGridView.Rows[rowIndex].Cells[2].Value = orderControl1.Order.Date;
         OrdersDataGridView.Rows[rowIndex].Cells[7].Value = orderControl1.Order.Status;
-    }
-
-    private void FindTextBox_TextChanged(object sender, EventArgs e)
-    {
-        ApplyFilterAndSort();
     }
 
     private void ShowOnlyPriorityCheckBox_CheckedChanged(object sender, EventArgs e)
